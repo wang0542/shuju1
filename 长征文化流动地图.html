@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一条走了90年的路 · 四组数据看长征文化如何走出沿线15省</title>
+<style>
+:root{
+  --paper:#f5eeda;
+  --paper2:#faf6e9;
+  --card:#fffdf4;
+  --ink:#2c2a25;
+  --ink2:#57513f;
+  --muted:#8b816d;
+  --red:#b23a2e;
+  --red2:#c8674f;
+  --ochre:#cf8a3e;
+  --green:#4c6b5c;
+  --blue:#5a7b8c;
+  --pink:#e2b0a0;
+  --line:#d9cfb5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.6;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.05 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+/* ---------- 封面：A3 横版（420×297），地图即主视觉 ---------- */
+.cover{
+  position:relative;width:100%;aspect-ratio:420/297;overflow:hidden;
+  container-type:inline-size;
+  background:
+    radial-gradient(118% 132% at 69% 44%, #efe2cf 0%, #f1e6d2 38%, #f4ecd9 66%, var(--paper) 88%);
+}
+.cover-art{
+  position:absolute;top:0;right:0;height:100%;width:69cqw;z-index:1;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.3) 4%, #000 10.5%);
+          mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.3) 4%, #000 10.5%);
+}
+.cover-art > svg{position:absolute;top:0;right:0;height:100%;width:auto;display:block}
+.cover-art .leg{cursor:pointer;transition:opacity .25s}
+.cover-art .route{transition:opacity .28s}
+.cover-art .dim{opacity:.16}
+.cover-text{
+  position:relative;z-index:2;height:100%;width:37.5cqw;
+  padding:8.2cqw 0 5.6cqw 5.6cqw;
+  display:flex;flex-direction:column;text-align:left;
+}
+.cover .kicker{
+  display:block;font-size:1.02cqw;letter-spacing:.3em;color:#9a6a3b;
+  font-weight:700;margin:0 0 1.9cqw;text-indent:0;line-height:1.6;
+}
+.cover h1.title{
+  margin:0;
+  font-family:"Kaiti SC","STKaiti","KaiTi","楷体","Noto Serif SC",serif;
+  font-size:5.3cqw;line-height:1.13;letter-spacing:.01em;
+  -webkit-text-stroke:.45px var(--ink);color:var(--ink);
+}
+.cover h1.title em{font-style:normal;color:var(--red);-webkit-text-stroke:.45px var(--red)}
+.cover .subtitle{
+  font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;
+  font-size:1.45cqw;line-height:1.62;color:var(--ink2);
+  margin:1.9cqw 0 0;letter-spacing:.04em;text-indent:0;
+}
+.cover .cover-dek{
+  max-width:none;margin:2.2cqw 0 0;font-size:1.03cqw;line-height:2.05;
+  color:var(--ink2);text-indent:0;letter-spacing:.01em;
+}
+.cover .cover-meta{
+  margin:0;font-size:.84cqw;line-height:1.95;color:var(--muted);
+  letter-spacing:.09em;text-indent:0;
+}
+.cover .cover-meta span{display:inline-block;margin:0 .35em}
+.cover .cover-meta span:first-child{margin-left:0}
+.cover .cover-dek + .cover-meta{margin-top:auto}
+@media screen and (max-width:880px){
+  .cover{aspect-ratio:auto;display:flex;flex-direction:column;padding:46px 20px 30px;background:var(--paper)}
+  .cover-text{position:static;width:auto;height:auto;padding:0;order:1}
+  .cover .kicker{font-size:12px;letter-spacing:.22em;margin-bottom:14px}
+  .cover h1.title{font-size:clamp(40px,11.4vw,64px)}
+  .cover .subtitle{font-size:18px;margin-top:12px}
+  .cover .cover-dek{font-size:15px;margin-top:14px}
+  .cover .cover-meta{font-size:12px;margin-top:20px}
+  .cover .cover-meta + .cover-meta{margin-top:2px}
+  .cover .cover-dek + .cover-meta{margin-top:22px}
+  .cover-art{position:static;order:2;width:100%;height:auto;margin:26px 0 0;
+    -webkit-mask-image:none;mask-image:none}
+  .cover-art > svg{position:static;width:100%;height:auto}
+}
+
+/* ---------- 导航 ---------- */
+.toc{
+  position:sticky;top:0;z-index:50;background:rgba(245,238,218,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  padding:10px 0;
+}
+.toc-inner{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.toc a{color:var(--ink2);text-decoration:none;padding:2px 2px;border-bottom:1.5px solid transparent}
+.toc a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* ---------- 正文 ---------- */
+main{padding:20px 0 70px}
+section{margin:64px 0}
+.lead p{font-size:18px;line-height:2.02}
+.lead p:first-child::first-letter{
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+  font-size:3.1em;float:left;line-height:.95;margin:6px 8px 0 0;color:var(--red);
+}
+p{text-indent:2em;margin:0 0 18px}
+p.noind{text-indent:0}
+b,strong{color:var(--red);font-weight:700}
+.hl{background:linear-gradient(transparent 62%, rgba(207,138,62,.35) 62%);padding:0 2px}
+
+.ch-head{
+  display:flex;gap:20px;align-items:flex-start;
+  margin:0 0 26px;padding-bottom:14px;
+  border-bottom:1.5px dashed var(--line);
+}
+.ch-num{
+  font-family:Georgia,"Times New Roman",serif;font-style:italic;
+  font-size:46px;line-height:1;color:var(--red);min-width:62px;padding-top:4px;
+}
+h2{
+  font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;
+  font-size:clamp(25px,3.8vw,33px);line-height:1.32;margin:0 0 8px;
+  -webkit-text-stroke:.3px var(--ink);
+}
+.ch-dek{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8}
+
+h3.sub{
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;
+  margin:34px 0 12px;color:var(--ink);
+  padding-left:12px;border-left:4px solid var(--red);
+}
+
+/* 数字卡 */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 18px;margin:26px 0 30px}
+.stat{border-left:3px solid var(--red);padding:4px 0 4px 14px}
+.stat b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.15;color:var(--red);font-weight:700}
+.stat > span{font-size:12.5px;color:var(--ink2);line-height:1.5;display:block;margin-top:2px}
+.stat b span{font-size:14px;font-weight:400;font-family:"Noto Serif SC","Songti SC","SimSun",serif;color:var(--red);margin-left:2px}
+
+/* 图表卡 */
+.chart-card{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:20px 8px 22px 10px/10px 22px 8px 20px;
+  padding:22px 22px 14px;margin:32px 0;
+  box-shadow:0 2px 0 rgba(44,42,37,.05), 0 14px 28px -22px rgba(44,42,37,.45);
+}
+.fig-no{
+  display:inline-block;font-family:Georgia,serif;font-size:11.5px;letter-spacing:.18em;
+  color:var(--red);border-bottom:1.5px solid var(--red);padding-bottom:1px;
+}
+.chart-title{
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+  font-size:22px;margin:10px 0 2px;line-height:1.4;
+}
+.chart-sub{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.chart-body{overflow-x:auto}
+.chart-body svg{display:block;width:100%;height:auto;min-width:640px}
+.chart-body.no-scroll{overflow:visible}
+.chart-body.no-scroll svg{min-width:0}
+figcaption{
+  font-size:12.5px;color:var(--muted);line-height:1.75;
+  border-top:1px dotted var(--line);margin:14px 0 0;padding-top:10px;text-indent:0;
+}
+.duo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}
+.donut-box{flex:1;min-width:200px;max-width:260px;text-align:center}
+.donut-box svg{width:100%;max-width:220px;height:auto;margin:0 auto;display:block;min-width:0}
+.donut-cap{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:2px 0 0;text-indent:0}
+.donut-cap small{display:block;color:var(--muted);font-size:12px}
+.donut-legend{text-align:center;font-size:12.5px;color:var(--ink2);margin:2px 0 6px;text-indent:0;line-height:1.9}
+.donut-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 5px 0 16px;vertical-align:1px}
+.donut-legend i:first-child{margin-left:0}
+.tu-stats{margin:14px 0 16px}
+
+/* 条形动画 */
+.bar{transition:width 1.05s cubic-bezier(.22,.8,.26,1);-webkit-transition:width 1.05s cubic-bezier(.22,.8,.26,1)}
+.ring{transition:stroke-dasharray 1.2s ease-out}
+
+/* 细节卡 / 引文 */
+.pull{
+  margin:34px 0;padding:22px 26px 22px 30px;
+  border-left:5px solid var(--red);
+  background:linear-gradient(90deg, rgba(207,138,62,.12), rgba(207,138,62,0));
+  border-radius:0 14px 16px 0;
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;line-height:1.8;color:var(--ink);
+}
+.pull small{display:block;font-family:inherit;font-size:13px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+
+.detail-list{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.detail-list li{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px 6px 18px 8px/8px 18px 6px 16px;
+  padding:14px 16px;font-size:14.5px;line-height:1.75;
+}
+.detail-list li b{display:block;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:19px;margin-bottom:2px;color:var(--red)}
+
+/* 引擎 */
+.engine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:26px 0}
+.engine{
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px 6px 20px 8px/8px 20px 6px 18px;
+  padding:18px 18px 14px;position:relative;
+}
+.engine.blank{background:repeating-linear-gradient(45deg,#fbf8ee,#fbf8ee 10px,#f3ecd9 10px,#f3ecd9 20px);border-style:dashed}
+.seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border:2px solid var(--red);color:var(--red);
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:21px;
+  border-radius:8px 3px 9px 4px/4px 9px 3px 8px;transform:rotate(-4deg);
+  margin-bottom:10px;
+}
+.engine.blank .seal{border-color:var(--muted);color:var(--muted)}
+.engine h4{margin:0 0 6px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:21px}
+.engine p{font-size:14.5px;line-height:1.8;margin:0;text-indent:0;color:var(--ink2)}
+
+/* 反思 */
+.plus-minus{display:grid;grid-template-columns:1fr;gap:6px;margin:24px 0}
+.vs-card{
+  display:flex;align-items:stretch;gap:0;background:var(--card);
+  border:1.5px solid var(--line);border-radius:18px 6px 20px 8px/8px 20px 6px 18px;
+  overflow:hidden;margin:22px 0;
+}
+.vs-side{flex:1;padding:18px 20px}
+.vs-side .num{font-family:Georgia,serif;font-size:34px;font-weight:700;line-height:1.1;color:var(--red)}
+.vs-side .num small{font-size:14px;font-weight:400;font-family:"Noto Serif SC","SimSun",serif;color:var(--ink2);margin-left:4px}
+.vs-side p{font-size:13.5px;color:var(--ink2);text-indent:0;margin:6px 0 0;line-height:1.7}
+.vs-mid{width:52px;display:flex;align-items:center;justify-content:center;background:rgba(178,58,46,.08);font-family:Georgia,serif;font-style:italic;color:var(--red);font-size:20px}
+.vs-side.right .num{color:var(--green)}
+
+/* 来源 */
+.source-box{
+  background:rgba(255,253,244,.7);border:1.5px dashed var(--line);
+  border-radius:16px 6px 18px 8px/8px 18px 6px 16px;padding:20px 24px;margin-top:24px;
+}
+.source-box h4{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:20px;margin:0 0 10px}
+.source-box ol{margin:0;padding-left:1.4em;font-size:12.8px;line-height:1.85;color:var(--ink2)}
+.source-box li{margin-bottom:4px}
+.source-box p{font-size:13px;text-indent:0;color:var(--ink2);line-height:1.8;margin:10px 0 0}
+
+footer{
+  background:#2c2a25;color:#e9e0c8;padding:46px 24px 40px;margin-top:20px;
+}
+footer .wrap{max-width:880px}
+footer .end{
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:24px;line-height:1.9;text-align:center;margin:0 0 22px;
+}
+footer .sig{text-align:center;font-size:12.5px;color:#a79f8c;letter-spacing:.1em}
+footer .sig span{margin:0 10px}
+
+/* 进场 */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .75s ease, transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* 章节手绘插画 */
+.plate{
+  margin:4px 0 28px;padding:8px 10px 4px;
+  background:var(--card);border:1.5px solid var(--line);
+  border-radius:18px 6px 20px 8px/8px 20px 6px 18px;overflow:hidden;
+  box-shadow:0 14px 26px -24px rgba(44,42,37,.45);
+}
+.plate svg{display:block;width:100%;height:auto}
+.plate figcaption{border-top:none;margin:2px 2px 0;padding-top:4px;text-align:right;font-size:12px}
+.plate text{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+
+/* ---------- 交互 ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--red);z-index:150;border-radius:0 3px 3px 0;transition:width .08s linear}
+.to-top{
+  position:fixed;right:22px;bottom:26px;z-index:140;
+  width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50% 46% 50% 48%/48% 50% 46% 50%;
+  background:var(--card);color:var(--ink);cursor:pointer;
+  font-size:18px;line-height:1;font-family:Georgia,serif;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .3s, transform .3s;
+  box-shadow:0 6px 16px -8px rgba(44,42,37,.4);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--red);color:#fffdf4;border-color:var(--red)}
+
+.tip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;
+  max-width:270px;padding:9px 13px;
+  background:rgba(44,42,37,.95);color:#f3ecd9;
+  border-radius:10px 4px 10px 6px;font-size:12.5px;line-height:1.65;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.45);
+  opacity:0;transition:opacity .15s;
+}
+.tip.show{opacity:1}
+.tip b{color:#f2d59a;font-weight:700}
+.tip span{display:inline-block;margin-top:2px;opacity:.82;font-size:11.5px}
+.hit{cursor:pointer}
+
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fbtn{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:12.5px;
+  padding:5px 14px;cursor:pointer;color:var(--ink2);
+  background:rgba(255,253,244,.6);border:1.5px solid var(--line);
+  border-radius:16px 6px 16px 7px/7px 16px 6px 16px;
+  transition:all .2s;
+}
+.fbtn:hover{border-color:var(--red);color:var(--red)}
+.fbtn.on{background:var(--red);color:#fffdf4;border-color:var(--red)}
+
+/* 封面地图节点 */
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node .dot{transition:all .22s ease;transform-box:fill-box;transform-origin:center}
+.node:hover .dot,.node.active .dot{fill:var(--red);r:7.5}
+.node:hover text,.node.active text{fill:var(--red)}
+.node:focus-visible .dot{stroke-dasharray:3 3}
+.map-info{
+  display:none;max-width:720px;margin:14px auto 0;min-height:104px;
+  background:var(--card);border:1.5px solid var(--line);
+  border-radius:18px 6px 20px 8px/8px 20px 6px 18px;
+  padding:16px 22px;text-align:left;
+  transition:opacity .25s, transform .25s;
+}
+.map-info.flash{animation:miIn .35s ease}
+@keyframes miIn{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+.mi-hint{margin:0;text-indent:0;font-size:13.5px;color:var(--muted);line-height:1.9}
+.mi-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.mi-name{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;color:var(--red);font-weight:700}
+.mi-tag{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.mi-num{font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:700;color:var(--ink);line-height:1.25}
+.mi-num small{font-family:"Noto Serif SC","SimSun",serif;font-size:13px;font-weight:400;color:var(--ink2);margin-left:5px}
+.mi-num.none{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;color:var(--muted);font-weight:400}
+.mi-desc{margin:4px 0 0;text-indent:0;font-size:13.5px;color:var(--ink2);line-height:1.75}
+
+/* ---------- 实景照片 · 影像志 ---------- */
+.pe-head{text-align:center;margin:0 0 34px}
+.pe-head h2{margin-top:14px}
+.pe-dek{max-width:660px;margin:8px auto 0;font-size:14.5px;color:var(--ink2);line-height:1.85;text-indent:0}
+.photo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:30px 22px;margin:10px 0 24px;align-items:start}
+.shot{
+  position:relative;margin:0;background:var(--card);padding:10px 10px 4px;
+  border:1.5px solid var(--line);border-radius:5px;
+  box-shadow:0 3px 0 rgba(44,42,37,.04), 0 18px 30px -24px rgba(44,42,37,.55);
+  cursor:zoom-in;transform:rotate(-.8deg);
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+.photo-grid .shot{grid-column:span 6}
+.shot:nth-child(even){transform:rotate(.7deg)}
+.shot:hover,.shot:focus-visible{
+  transform:rotate(0) translateY(-5px);
+  box-shadow:0 4px 0 rgba(44,42,37,.05), 0 26px 34px -22px rgba(44,42,37,.55);
+  z-index:2;
+}
+.shot:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.shot::before{
+  content:"";position:absolute;left:50%;top:-12px;width:88px;height:23px;margin-left:-44px;
+  background:rgba(210,171,104,.42);
+  border-left:1px dashed rgba(140,110,60,.28);border-right:1px dashed rgba(140,110,60,.28);
+  box-shadow:0 1px 2px rgba(44,42,37,.08);transform:rotate(-2.5deg);z-index:3;
+}
+.photo-grid .shot.w7{grid-column:span 7}
+.photo-grid .shot.w5{grid-column:span 5}
+.photo-grid .shot.w6{grid-column:span 6}
+.shot .ph{overflow:hidden;background:#e9dfc8;border-radius:2px}
+.shot img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{border-top:none;margin:10px 2px 2px;padding:0;text-indent:0}
+.shot .cap-t{display:block;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:19px;line-height:1.4;color:var(--red);margin-bottom:3px}
+.shot .cap-t small{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:.04em}
+.shot .cap-s{display:block;font-size:12.8px;line-height:1.75;color:var(--ink2)}
+.shot .cap-src{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.shot .zoom-hint{
+  position:absolute;right:18px;top:18px;z-index:4;
+  background:rgba(44,42,37,.72);color:#f8f2e0;font-size:11.5px;line-height:1;
+  padding:6px 10px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;
+}
+.shot:hover .zoom-hint,.shot:focus-visible .zoom-hint{opacity:1}
+.duo-photos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0 12px;align-items:start}
+.pe-foot{text-indent:0;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin:6px 0 0}
+
+/* 图片放大 */
+.lightbox{
+  position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  padding:26px;background:rgba(26,23,18,.9);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease, visibility .25s ease;
+}
+.lightbox.open{opacity:1;visibility:visible;pointer-events:auto}
+.lb-inner{max-width:min(1100px,94vw);text-align:center}
+.lightbox img{
+  display:block;max-width:100%;max-height:76vh;width:auto;height:auto;margin:0 auto;
+  border:6px solid #fbf6e8;border-radius:3px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.8);
+  transform:scale(.96);transition:transform .28s ease;
+}
+.lightbox.open img{transform:none}
+.lb-cap{margin:14px auto 0;max-width:780px;color:#efe6d0;font-size:14px;line-height:1.8;text-indent:0}
+.lb-cap b{display:block;color:#f2d59a;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:20px;font-weight:400;margin-bottom:3px}
+.lb-close{
+  position:absolute;top:16px;right:20px;width:42px;height:42px;
+  border:1.5px solid rgba(255,253,244,.6);border-radius:50%;
+  background:rgba(44,42,37,.5);color:#fbf6e8;font-size:22px;line-height:1;
+  cursor:pointer;font-family:Georgia,serif;transition:background .2s;
+}
+.lb-close:hover{background:var(--red);border-color:var(--red)}
+
+/* ===== 古今人数对照 ===== */
+.mi-army{margin:0 0 2px;text-indent:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.mi-army b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px;font-weight:700;color:var(--red)}
+.mi-army span{color:var(--muted);margin-right:4px}
+.tn-card{
+  background:var(--card);border:1.5px solid var(--line);
+  border-radius:22px 8px 24px 10px/10px 24px 8px 22px;
+  padding:22px 26px 20px;margin:8px 0 14px;
+}
+.tn-card.flash{animation:miIn .35s ease}
+.tn-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tn-name{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:29px;font-weight:700;color:var(--red);line-height:1.2}
+.tn-tag{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.tn-cols{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.tn-col{padding:14px 18px 15px;border-radius:14px;background:#faf4e3;border:1px dashed var(--line)}
+.tn-col.now{background:#f5f2e4}
+.tn-lbl{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.03em;margin-bottom:4px}
+.tn-big{font-family:Georgia,"Times New Roman",serif;font-size:36px;font-weight:700;line-height:1.15;color:var(--red)}
+.tn-col.now .tn-big{color:var(--green)}
+.tn-big small{font-family:"Noto Serif SC","SimSun",serif;font-size:14px;font-weight:400;color:var(--ink2);margin-left:5px}
+.tn-big.none{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:23px;font-weight:400;color:var(--muted);padding:6px 0}
+.tn-txt{margin:7px 0 0;text-indent:0;font-size:13.5px;line-height:1.8;color:var(--ink2)}
+.tn-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;font-size:12px;color:var(--muted)}
+.tn-mid .arrow{font-family:Georgia,serif;font-size:24px;color:var(--red);line-height:1}
+.tn-quote{
+  margin:15px 0 0;text-indent:0;padding:12px 16px;border-left:3px solid var(--red);
+  background:#faf3e0;font-size:14px;line-height:1.85;color:var(--ink2);
+}
+.tn-quote b{font-weight:700}
+#cmpMap svg{display:block;width:100%;height:auto}
+.cmp-node{cursor:pointer}
+.cmp-node .cn-dot{fill:#fffdf4;stroke:var(--red);stroke-width:2.5;transition:r .2s ease, fill .2s ease}
+.cmp-node:hover .cn-dot,.cmp-node.active .cn-dot{fill:var(--red);stroke:#fffdf4;stroke-width:3}
+.cmp-node:focus-visible{outline:none}
+.cmp-node:focus-visible .cn-dot{stroke-dasharray:3 2}
+@media (max-width:720px){
+  .tn-cols{grid-template-columns:1fr;gap:10px}
+  .tn-mid{flex-direction:row;gap:8px;padding:0}
+  .tn-big{font-size:29px}
+  .tn-card{padding:16px 15px 14px}
+}
+
+@media (max-width:720px){
+  .photo-grid .shot,.photo-grid .shot.w7,.photo-grid .shot.w5,.photo-grid .shot.w6{grid-column:auto}
+  .photo-grid,.duo-photos{grid-template-columns:1fr;gap:26px}
+  .lb-close{top:10px;right:12px}
+  .lb-cap{font-size:13px}
+  body{font-size:16.5px}
+  .ch-num{font-size:36px;min-width:48px}
+  .cover{padding-top:48px}
+  .vs-card{flex-direction:column}
+  .vs-mid{width:auto;height:40px}
+  .pull{font-size:19px}
+  .chart-card{padding:16px 14px 10px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<!-- 共享 SVG 滤镜 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-4%" y="-20%" width="108%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="cover-art" id="coverArt"><!--MAP:BEGIN-->
+<svg id="m-map" viewBox="0 0 1080 1108" role="img" aria-label="长征路线图">
+<defs>
+  <linearGradient id="m-landGrad" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#e8ccb3"/><stop offset="0.45" stop-color="#dab598"/><stop offset="1" stop-color="#cda58b"/>
+  </linearGradient>
+  <radialGradient id="m-vig" cx="0.5" cy="0.48" r="0.75">
+    <stop offset="0.62" stop-color="#5a4030" stop-opacity="0"/><stop offset="1" stop-color="#5a4030" stop-opacity="0.16"/>
+  </radialGradient>
+  <linearGradient id="m-titleGrad" x1="0" y1="0" x2="0.2" y2="1">
+    <stop offset="0" stop-color="#b8261f"/><stop offset="1" stop-color="#8f1a18"/>
+  </linearGradient>
+  <filter id="m-rough" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="m-roughS" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="m-relief" x="-8%" y="-8%" width="116%" height="116%">
+    <feDropShadow dx="1.6" dy="2" stdDeviation="1.1" flood-color="#4a3223" flood-opacity="0.38"/>
+  </filter>
+  <filter id="m-titleShadow" x="-15%" y="-15%" width="130%" height="130%">
+    <feDropShadow dx="5" dy="6" stdDeviation="2.2" flood-color="#5c3f2e" flood-opacity="0.45"/>
+  </filter>
+  <filter id="m-grainF">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="m-soft"><feGaussianBlur stdDeviation="16"/></filter>
+  <pattern id="m-pat" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="0.7" fill="#8a5a3c" opacity="0.25"/>
+  </pattern>
+
+  <marker id="m-arrRed" viewBox="0 0 12 12" refX="7.5" refY="6" markerWidth="4.3" markerHeight="4.3" orient="auto-start-reverse"><path d="M1 1.4 L11 6 L1 10.6 L3.2 6 Z" fill="#9c2f2b"/></marker>
+  <marker id="m-arrMauve" viewBox="0 0 12 12" refX="7.5" refY="6" markerWidth="4.3" markerHeight="4.3" orient="auto-start-reverse"><path d="M1 1.4 L11 6 L1 10.6 L3.2 6 Z" fill="#a0595f"/></marker>
+  <marker id="m-arrOchre" viewBox="0 0 12 12" refX="7.5" refY="6" markerWidth="4.3" markerHeight="4.3" orient="auto-start-reverse"><path d="M1 1.4 L11 6 L1 10.6 L3.2 6 Z" fill="#c99d60"/></marker>
+  <marker id="m-arrPurple" viewBox="0 0 12 12" refX="7.5" refY="6" markerWidth="4.3" markerHeight="4.3" orient="auto-start-reverse"><path d="M1 1.4 L11 6 L1 10.6 L3.2 6 Z" fill="#84577c"/></marker>
+  <marker id="m-arrBrown" viewBox="0 0 12 12" refX="7.5" refY="6" markerWidth="4.3" markerHeight="4.3" orient="auto-start-reverse"><path d="M1 1.4 L11 6 L1 10.6 L3.2 6 Z" fill="#4f3a2b"/></marker>
+  <marker id="m-arrLight" viewBox="0 0 12 12" refX="7.5" refY="6" markerWidth="4.3" markerHeight="4.3" orient="auto-start-reverse"><path d="M1 1.4 L11 6 L1 10.6 L3.2 6 Z" fill="#a98c72"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="1108" fill="#efe2d0"/>
+<path d="M 90.0 56.0 C 118.0 54.1, 242.7 44.4, 300.0 42.0 C 357.3 39.6, 458.7 37.5, 520.0 38.0 C 581.3 38.5, 698.0 43.6, 760.0 46.0 C 822.0 48.4, 952.3 42.1, 985.0 56.0 C 1017.7 69.9, 994.7 135.1, 1005.0 150.0 C 1015.3 164.9, 1050.7 161.3, 1062.0 168.0 C 1073.3 174.7, 1086.3 97.1, 1090.0 200.0 C 1093.7 302.9, 1102.0 839.7, 1090.0 940.0 C 1078.0 1040.3, 1025.3 947.1, 1000.0 952.0 C 974.7 956.9, 926.7 971.7, 900.0 977.0 C 873.3 982.3, 823.7 988.1, 800.0 992.0 C 776.3 995.9, 740.4 1001.5, 722.0 1006.0 C 703.6 1010.5, 674.0 1018.5, 662.0 1026.0 C 650.0 1033.5, 638.7 1051.1, 632.0 1062.0 C 625.3 1072.9, 637.6 1101.9, 612.0 1108.0 C 586.4 1114.1, 467.7 1115.5, 440.0 1108.0 C 412.3 1100.5, 415.2 1065.9, 404.0 1052.0 C 392.8 1038.1, 369.9 1008.8, 356.0 1004.0 C 342.1 999.2, 314.1 1012.5, 300.0 1016.0 C 285.9 1019.5, 263.3 1029.7, 250.0 1030.0 C 236.7 1030.3, 213.3 1016.7, 200.0 1018.0 C 186.7 1019.3, 162.0 1035.7, 150.0 1040.0 C 138.0 1044.3, 120.7 1054.0, 110.0 1050.0 C 99.3 1046.0, 79.3 1022.0, 70.0 1010.0 C 60.7 998.0, 46.9 974.7, 40.0 960.0 C 33.1 945.3, 21.5 918.7, 18.0 900.0 C 14.5 881.3, 12.9 841.3, 14.0 820.0 C 15.1 798.7, 25.5 761.3, 26.0 740.0 C 26.5 718.7, 20.4 681.3, 18.0 660.0 C 15.6 638.7, 10.4 598.7, 8.0 580.0 C 5.6 561.3, 1.1 557.3, 0.0 520.0 C -1.1 482.7, -2.7 342.7, 0.0 300.0 C 2.7 257.3, 13.3 225.3, 20.0 200.0 C 26.7 174.7, 46.0 122.0, 50.0 110.0" fill="url(#m-landGrad)"/> Z
+<g filter="url(#m-soft)" opacity="0.5">
+<ellipse cx="640" cy="180" rx="190" ry="120" fill="#eed9c4" opacity=".55"/>
+<ellipse cx="360" cy="470" rx="200" ry="150" fill="#c9a58c" opacity=".5"/>
+<ellipse cx="560" cy="760" rx="180" ry="120" fill="#c7a287" opacity=".42"/>
+<ellipse cx="230" cy="900" rx="150" ry="110" fill="#e2c7ae" opacity=".5"/>
+<ellipse cx="880" cy="840" rx="170" ry="110" fill="#dcc0a6" opacity=".55"/>
+</g>
+<g fill="#ece7e0">
+<path d="M 985.0 0.0 C 994.5 0.0, 1070.5 -19.6, 1080.0 0.0 C 1089.5 19.6, 1087.5 181.0, 1080.0 196.0 C 1072.5 211.0, 1014.5 164.0, 1005.0 150.0 C 995.5 136.0, 987.0 65.4, 985.0 56.0 Z" fill="#ece7e0"/>
+<path d="M 1090.0 930.0 C 1090.0 947.8, 1137.8 1090.2, 1090.0 1108.0 C 1042.2 1125.8, 657.8 1112.6, 612.0 1108.0 C 566.2 1103.4, 627.0 1070.2, 632.0 1062.0 C 637.0 1053.8, 653.0 1031.6, 662.0 1026.0 C 671.0 1020.4, 708.2 1009.4, 722.0 1006.0 C 735.8 1002.6, 782.2 994.9, 800.0 992.0 C 817.8 989.1, 880.0 981.0, 900.0 977.0 C 920.0 973.0, 990.0 954.5, 1000.0 952.0 Z" fill="#ece7e0"/>
+<path d="M 0.0 1020.0 C 5.0 1023.5, 39.0 1050.8, 50.0 1055.0 C 61.0 1059.2, 99.0 1062.5, 110.0 1062.0 C 121.0 1061.5, 150.0 1053.2, 160.0 1050.0 C 170.0 1046.8, 201.0 1024.2, 210.0 1030.0 C 219.0 1035.8, 271.0 1100.2, 250.0 1108.0 C 229.0 1115.8, 25.0 1108.0, 0.0 1108.0 Z" fill="#ece7e0"/>
+</g>
+<g fill="none" stroke="#c9a98f" stroke-width="1.4" opacity=".65">
+<path d="M 985.0 0.0 C 994.5 0.0, 1070.5 -19.6, 1080.0 0.0 C 1089.5 19.6, 1087.5 181.0, 1080.0 196.0 C 1072.5 211.0, 1014.5 164.0, 1005.0 150.0 C 995.5 136.0, 987.0 65.4, 985.0 56.0 Z"/>
+<path d="M 1090.0 930.0 C 1090.0 947.8, 1137.8 1090.2, 1090.0 1108.0 C 1042.2 1125.8, 657.8 1112.6, 612.0 1108.0 C 566.2 1103.4, 627.0 1070.2, 632.0 1062.0 C 637.0 1053.8, 653.0 1031.6, 662.0 1026.0 C 671.0 1020.4, 708.2 1009.4, 722.0 1006.0 C 735.8 1002.6, 782.2 994.9, 800.0 992.0 C 817.8 989.1, 880.0 981.0, 900.0 977.0 C 920.0 973.0, 990.0 954.5, 1000.0 952.0 Z"/>
+<path d="M 0.0 1020.0 C 5.0 1023.5, 39.0 1050.8, 50.0 1055.0 C 61.0 1059.2, 99.0 1062.5, 110.0 1062.0 C 121.0 1061.5, 150.0 1053.2, 160.0 1050.0 C 170.0 1046.8, 201.0 1024.2, 210.0 1030.0 C 219.0 1035.8, 271.0 1100.2, 250.0 1108.0 C 229.0 1115.8, 25.0 1108.0, 0.0 1108.0 Z"/>
+</g>
+<g fill="none" stroke="#b08a6e" stroke-width="1.4" opacity=".3">
+<path d="M 252.0 60.0 C 250.6 65.8, 238.8 98.3, 240.0 110.0 C 241.2 121.7, 260.8 148.3, 262.0 160.0 C 263.2 171.7, 248.5 200.7, 250.0 210.0 C 251.5 219.3, 269.2 233.0, 275.0 240.0 C 280.8 247.0, 293.6 264.8, 300.0 270.0 C 306.4 275.2, 323.0 281.5, 330.0 285.0 C 337.0 288.5, 356.5 298.2, 360.0 300.0"/>
+<path d="M 360.0 300.0 C 363.5 298.8, 383.0 290.0, 390.0 290.0 C 397.0 290.0, 413.0 296.5, 420.0 300.0 C 427.0 303.5, 444.2 314.2, 450.0 320.0 C 455.8 325.8, 464.2 345.1, 470.0 350.0 C 475.8 354.9, 491.8 360.8, 500.0 362.0 C 508.2 363.2, 530.7 362.0, 540.0 360.0 C 549.3 358.0, 570.7 346.2, 580.0 345.0 C 589.3 343.8, 611.8 350.0, 620.0 350.0 C 628.2 350.0, 646.5 345.6, 650.0 345.0"/>
+<path d="M 650.0 345.0 C 650.2 339.8, 652.2 311.1, 652.0 300.0 C 651.8 288.9, 648.2 261.7, 648.0 250.0 C 647.8 238.3, 648.6 211.7, 650.0 200.0 C 651.4 188.3, 656.5 161.7, 660.0 150.0 C 663.5 138.3, 675.3 112.8, 680.0 100.0 C 684.7 87.2, 697.7 47.0, 700.0 40.0"/>
+<path d="M 650.0 345.0 C 655.8 345.6, 689.5 348.2, 700.0 350.0 C 710.5 351.8, 731.8 356.5, 740.0 360.0 C 748.2 363.5, 763.0 375.3, 770.0 380.0 C 777.0 384.7, 793.0 394.2, 800.0 400.0 C 807.0 405.8, 823.0 424.2, 830.0 430.0 C 837.0 435.8, 856.5 447.7, 860.0 450.0"/>
+<path d="M 860.0 450.0 C 861.2 454.7, 870.0 480.7, 870.0 490.0 C 870.0 499.3, 863.5 521.8, 860.0 530.0 C 856.5 538.2, 843.5 551.8, 840.0 560.0 C 836.5 568.2, 830.0 589.5, 830.0 600.0 C 830.0 610.5, 840.0 638.3, 840.0 650.0 C 840.0 661.7, 828.8 689.5, 830.0 700.0 C 831.2 710.5, 847.7 735.3, 850.0 740.0"/>
+<path d="M 850.0 740.0 C 855.8 742.3, 888.3 756.5, 900.0 760.0 C 911.7 763.5, 938.3 770.0, 950.0 770.0 C 961.7 770.0, 988.3 763.5, 1000.0 760.0 C 1011.7 756.5, 1039.5 744.7, 1050.0 740.0 C 1060.5 735.3, 1085.3 722.3, 1090.0 720.0"/>
+<path d="M 830.0 700.0 C 825.3 702.3, 798.2 714.2, 790.0 720.0 C 781.8 725.8, 765.8 741.8, 760.0 750.0 C 754.2 758.2, 743.5 780.7, 740.0 790.0 C 736.5 799.3, 727.7 821.8, 730.0 830.0 C 732.3 838.2, 751.8 854.2, 760.0 860.0 C 768.2 865.8, 789.5 876.5, 800.0 880.0 C 810.5 883.5, 838.3 886.5, 850.0 890.0 C 861.7 893.5, 894.2 907.7, 900.0 910.0"/>
+<path d="M 740.0 790.0 C 735.3 791.2, 709.3 796.5, 700.0 800.0 C 690.7 803.5, 669.3 815.3, 660.0 820.0 C 650.7 824.7, 628.2 835.3, 620.0 840.0 C 611.8 844.7, 597.0 853.0, 590.0 860.0 C 583.0 867.0, 565.8 889.5, 560.0 900.0 C 554.2 910.5, 543.5 938.3, 540.0 950.0 C 536.5 961.7, 531.2 994.2, 530.0 1000.0"/>
+<path d="M 830.0 430.0 C 825.3 432.3, 798.2 445.3, 790.0 450.0 C 781.8 454.7, 767.0 464.2, 760.0 470.0 C 753.0 475.8, 734.7 491.8, 730.0 500.0 C 725.3 508.2, 720.0 529.5, 720.0 540.0 C 720.0 550.5, 730.0 578.3, 730.0 590.0 C 730.0 601.7, 722.3 628.3, 720.0 640.0 C 717.7 651.7, 711.2 684.2, 710.0 690.0"/>
+<path d="M 720.0 640.0 C 716.5 641.2, 697.0 647.7, 690.0 650.0 C 683.0 652.3, 665.8 655.3, 660.0 660.0 C 654.2 664.7, 644.7 685.3, 640.0 690.0 C 635.3 694.7, 624.7 697.7, 620.0 700.0 C 615.3 702.3, 602.3 708.8, 600.0 710.0"/>
+<path d="M 600.0 710.0 C 597.7 706.5, 584.7 687.0, 580.0 680.0 C 575.3 673.0, 564.7 657.0, 560.0 650.0 C 555.3 643.0, 544.7 625.8, 540.0 620.0 C 535.3 614.2, 524.7 604.7, 520.0 600.0 C 515.3 595.3, 504.7 584.7, 500.0 580.0 C 495.3 575.3, 482.3 562.3, 480.0 560.0"/>
+<path d="M 480.0 560.0 C 477.1 557.7, 460.8 544.7, 455.0 540.0 C 449.2 535.3, 436.4 522.3, 430.0 520.0 C 423.6 517.7, 407.0 518.8, 400.0 520.0 C 393.0 521.2, 377.0 527.7, 370.0 530.0 C 363.0 532.3, 347.0 536.5, 340.0 540.0 C 333.0 543.5, 315.8 553.0, 310.0 560.0 C 304.2 567.0, 292.3 595.3, 290.0 600.0"/>
+<path d="M 290.0 600.0 C 291.2 604.7, 297.7 630.7, 300.0 640.0 C 302.3 649.3, 306.5 670.7, 310.0 680.0 C 313.5 689.3, 326.5 710.7, 330.0 720.0 C 333.5 729.3, 340.0 750.7, 340.0 760.0 C 340.0 769.3, 334.7 790.7, 330.0 800.0 C 325.3 809.3, 308.2 831.8, 300.0 840.0 C 291.8 848.2, 269.3 863.0, 260.0 870.0 C 250.7 877.0, 228.2 891.8, 220.0 900.0 C 211.8 908.2, 195.8 930.7, 190.0 940.0 C 184.2 949.3, 172.3 975.3, 170.0 980.0"/>
+<path d="M 340.0 760.0 C 344.7 761.2, 370.7 767.7, 380.0 770.0 C 389.3 772.3, 410.7 777.7, 420.0 780.0 C 429.3 782.3, 450.7 787.7, 460.0 790.0 C 469.3 792.3, 490.7 797.7, 500.0 800.0 C 509.3 802.3, 530.7 807.7, 540.0 810.0 C 549.3 812.3, 570.7 816.5, 580.0 820.0 C 589.3 823.5, 615.3 837.7, 620.0 840.0"/>
+<path d="M 540.0 810.0 C 542.3 814.7, 554.2 844.2, 560.0 850.0 C 565.8 855.8, 586.5 858.8, 590.0 860.0"/>
+<path d="M 500.0 362.0 C 502.3 366.4, 515.3 389.7, 520.0 400.0 C 524.7 410.3, 535.3 438.3, 540.0 450.0 C 544.7 461.7, 555.3 487.2, 560.0 500.0 C 564.7 512.8, 575.3 548.3, 580.0 560.0 C 584.7 571.7, 597.7 595.3, 600.0 600.0"/>
+<path d="M 700.0 350.0 C 698.8 345.3, 691.2 319.3, 690.0 310.0 C 688.8 300.7, 688.8 280.5, 690.0 270.0 C 691.2 259.5, 700.0 231.7, 700.0 220.0 C 700.0 208.3, 690.0 181.7, 690.0 170.0 C 690.0 158.3, 698.8 135.2, 700.0 120.0 C 701.2 104.8, 700.0 49.3, 700.0 40.0"/>
+<path d="M 860.0 450.0 C 864.7 451.2, 890.7 457.7, 900.0 460.0 C 909.3 462.3, 930.7 465.3, 940.0 470.0 C 949.3 474.7, 971.8 491.8, 980.0 500.0 C 988.2 508.2, 1003.0 533.0, 1010.0 540.0 C 1017.0 547.0, 1030.7 557.7, 1040.0 560.0 C 1049.3 562.3, 1084.2 560.0, 1090.0 560.0"/>
+<path d="M 1050.0 740.0 C 1048.8 744.7, 1043.5 770.7, 1040.0 780.0 C 1036.5 789.3, 1024.7 810.7, 1020.0 820.0 C 1015.3 829.3, 1007.0 850.7, 1000.0 860.0 C 993.0 869.3, 969.3 891.8, 960.0 900.0 C 950.7 908.2, 927.0 923.0, 920.0 930.0 C 913.0 937.0, 902.3 956.5, 900.0 960.0"/>
+<path d="M 620.0 840.0 C 622.3 844.7, 640.0 870.7, 640.0 880.0 C 640.0 889.3, 625.8 913.0, 620.0 920.0 C 614.2 927.0, 597.0 933.0, 590.0 940.0 C 583.0 947.0, 567.0 973.0, 560.0 980.0 C 553.0 987.0, 533.5 997.7, 530.0 1000.0"/>
+</g>
+<g opacity=".62">
+<text x="505" y="50" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">内蒙古</text>
+<text x="252" y="132" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">甘肃</text>
+<text x="425" y="164" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">宁夏</text>
+<text x="840" y="76" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">河北</text>
+<text x="692" y="134" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">山西</text>
+<text x="968" y="157" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">山东</text>
+<text x="556" y="340" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">陕西</text>
+<text x="770" y="328" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">河南</text>
+<text x="988" y="444" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">安徽</text>
+<text x="754" y="507" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">湖北</text>
+<text x="740" y="702" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">湖南</text>
+<text x="906" y="678" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">江西</text>
+<text x="1052" y="724" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">福建</text>
+<text x="862" y="892" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">广东</text>
+<text x="598" y="940" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">广西</text>
+<text x="166" y="992" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">云南</text>
+<text x="508" y="784" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">贵州</text>
+<text x="366" y="566" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">四川</text>
+<text x="520" y="608" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">重庆</text>
+<text x="790" y="978" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">香港</text>
+<text x="748" y="1010" font-size="17" text-anchor="middle" fill="#9c7a64" font-family="'STSong','SimSun',serif" letter-spacing="4" font-weight="bold">澳门</text>
+</g>
+<g id="m-routes" filter="url(#m-rough)" style="mix-blend-mode:multiply">
+<g class="route r-purple" data-route="r-purple" stroke="#84577c" fill="none"><path d="M 288.0 356.0 C 288.5 358.7, 289.8 366.7, 291.0 372.0 C 292.2 377.3, 293.8 383.0, 295.0 388.0 C 296.2 393.0, 297.2 397.3, 298.0 402.0 C 298.8 406.7, 300.0 411.3, 300.0 416.0 C 300.0 420.7, 299.7 425.7, 298.0 430.0 C 296.3 434.3, 293.3 438.3, 290.0 442.0 C 286.7 445.7, 282.3 448.7, 278.0 452.0 C 273.7 455.3, 268.7 458.7, 264.0 462.0 C 259.3 465.3, 254.3 468.3, 250.0 472.0 C 245.7 475.7, 241.0 479.7, 238.0 484.0 C 235.0 488.3, 233.0 493.7, 232.0 498.0 C 231.0 502.3, 230.7 506.0, 232.0 510.0 C 233.3 514.0, 237.3 517.7, 240.0 522.0 C 242.7 526.3, 245.5 531.7, 248.0 536.0 C 250.5 540.3, 253.3 544.0, 255.0 548.0 C 256.7 552.0, 257.5 558.0, 258.0 560.0" fill="none" stroke="#84577c" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 262.0 470.0 C 261.3 472.7, 259.0 480.7, 258.0 486.0 C 257.0 491.3, 256.0 496.7, 256.0 502.0 C 256.0 507.3, 256.7 512.7, 258.0 518.0 C 259.3 523.3, 262.3 529.0, 264.0 534.0 C 265.7 539.0, 267.3 545.7, 268.0 548.0" fill="none" stroke="#84577c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 252.0 380.0 C 252.5 382.3, 253.7 389.3, 255.0 394.0 C 256.3 398.7, 258.3 403.3, 260.0 408.0 C 261.7 412.7, 263.5 417.7, 265.0 422.0 C 266.5 426.3, 267.8 430.3, 269.0 434.0 C 270.2 437.7, 271.5 442.3, 272.0 444.0" fill="none" stroke="#84577c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 302.0 414.0 C 301.7 416.3, 300.3 423.3, 300.0 428.0 C 299.7 432.7, 299.5 437.3, 300.0 442.0 C 300.5 446.7, 301.5 451.3, 303.0 456.0 C 304.5 460.7, 306.2 465.7, 309.0 470.0 C 311.8 474.3, 315.5 478.8, 320.0 482.0 C 324.5 485.2, 330.7 488.2, 336.0 489.0 C 341.3 489.8, 347.0 488.5, 352.0 487.0 C 357.0 485.5, 361.3 482.5, 366.0 480.0 C 370.7 477.5, 375.3 474.2, 380.0 472.0 C 384.7 469.8, 391.7 467.8, 394.0 467.0" fill="none" stroke="#84577c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 337.0 437.0 C 339.3 437.5, 346.3 439.0, 351.0 440.0 C 355.7 441.0, 360.7 441.7, 365.0 443.0 C 369.3 444.3, 373.7 445.8, 377.0 448.0 C 380.3 450.2, 384.0 453.0, 385.0 456.0 C 386.0 459.0, 384.8 463.3, 383.0 466.0 C 381.2 468.7, 377.5 470.5, 374.0 472.0 C 370.5 473.5, 364.0 474.5, 362.0 475.0" fill="none" stroke="#84577c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 390.0 441.0 C 392.0 442.0, 398.5 444.2, 402.0 447.0 C 405.5 449.8, 408.3 454.2, 411.0 458.0 C 413.7 461.8, 414.8 466.5, 418.0 470.0 C 421.2 473.5, 425.3 476.5, 430.0 479.0 C 434.7 481.5, 441.0 483.7, 446.0 485.0 C 451.0 486.3, 457.7 486.7, 460.0 487.0" fill="none" stroke="#84577c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 350.0 452.0 C 351.7 452.8, 357.3 455.0, 360.0 457.0 C 362.7 459.0, 366.2 461.5, 366.0 464.0 C 365.8 466.5, 362.3 470.0, 359.0 472.0 C 355.7 474.0, 348.2 475.3, 346.0 476.0" fill="none" stroke="#84577c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264.0 500.0 C 265.0 502.0, 267.7 508.3, 270.0 512.0 C 272.3 515.7, 275.0 519.0, 278.0 522.0 C 281.0 525.0, 285.0 527.0, 288.0 530.0 C 291.0 533.0, 294.7 538.3, 296.0 540.0" fill="none" stroke="#84577c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 262.0 546.0 C 263.7 547.7, 268.7 552.7, 272.0 556.0 C 275.3 559.3, 279.0 562.7, 282.0 566.0 C 285.0 569.3, 287.8 572.5, 290.0 576.0 C 292.2 579.5, 295.0 583.5, 295.0 587.0 C 295.0 590.5, 292.5 594.8, 290.0 597.0 C 287.5 599.2, 283.3 600.2, 280.0 600.0 C 276.7 599.8, 271.7 596.7, 270.0 596.0" fill="none" stroke="#84577c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 252.0 570.0 C 253.7 572.0, 258.7 578.0, 262.0 582.0 C 265.3 586.0, 268.3 590.3, 272.0 594.0 C 275.7 597.7, 280.0 601.0, 284.0 604.0 C 288.0 607.0, 294.0 610.7, 296.0 612.0" fill="none" stroke="#84577c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 289.0 560.0 C 290.7 561.2, 296.2 564.5, 299.0 567.0 C 301.8 569.5, 305.5 572.0, 306.0 575.0 C 306.5 578.0, 304.3 582.8, 302.0 585.0 C 299.7 587.2, 293.7 587.5, 292.0 588.0" fill="none" stroke="#84577c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="route r-brn" data-route="r-brn" stroke="#4f3a2b" fill="none"><path d="M 860.0 733.0 C 860.2 734.8, 860.3 740.3, 861.0 744.0 C 861.7 747.7, 863.8 751.3, 864.0 755.0 C 864.2 758.7, 863.7 762.5, 862.0 766.0 C 860.3 769.5, 857.3 773.2, 854.0 776.0 C 850.7 778.8, 846.0 781.0, 842.0 783.0 C 838.0 785.0, 834.0 786.2, 830.0 788.0 C 826.0 789.8, 822.0 792.3, 818.0 794.0 C 814.0 795.7, 810.0 796.8, 806.0 798.0 C 802.0 799.2, 798.0 800.0, 794.0 801.0 C 790.0 802.0, 786.0 802.8, 782.0 804.0 C 778.0 805.2, 773.8 806.5, 770.0 808.0 C 766.2 809.5, 762.7 811.7, 759.0 813.0 C 755.3 814.3, 750.7 816.8, 748.0 816.0 C 745.3 815.2, 744.0 811.2, 743.0 808.0 C 742.0 804.8, 741.2 800.5, 742.0 797.0 C 742.8 793.5, 745.2 789.8, 748.0 787.0 C 750.8 784.2, 755.2 780.7, 759.0 780.0 C 762.8 779.3, 767.8 780.7, 771.0 783.0 C 774.2 785.3, 776.7 790.2, 778.0 794.0 C 779.3 797.8, 779.7 802.2, 779.0 806.0 C 778.3 809.8, 776.7 814.5, 774.0 817.0 C 771.3 819.5, 766.8 821.0, 763.0 821.0 C 759.2 821.0, 754.2 818.8, 751.0 817.0 C 747.8 815.2, 745.2 811.2, 744.0 810.0" fill="none" stroke="#4f3a2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 744.0 810.0 C 742.5 808.7, 738.7 803.3, 735.0 802.0 C 731.3 800.7, 726.5 801.5, 722.0 802.0 C 717.5 802.5, 712.7 804.2, 708.0 805.0 C 703.3 805.8, 698.3 807.7, 694.0 807.0 C 689.7 806.3, 686.0 803.3, 682.0 801.0 C 678.0 798.7, 674.0 795.7, 670.0 793.0 C 666.0 790.3, 662.2 787.5, 658.0 785.0 C 653.8 782.5, 649.3 780.3, 645.0 778.0 C 640.7 775.7, 636.0 772.8, 632.0 771.0 C 628.0 769.2, 624.3 767.0, 621.0 767.0 C 617.7 767.0, 614.3 768.7, 612.0 771.0 C 609.7 773.3, 609.0 778.5, 607.0 781.0 C 605.0 783.5, 602.5 786.0, 600.0 786.0 C 597.5 786.0, 595.3 783.2, 592.0 781.0 C 588.7 778.8, 584.3 775.7, 580.0 773.0 C 575.7 770.3, 570.7 767.5, 566.0 765.0 C 561.3 762.5, 556.3 760.0, 552.0 758.0 C 547.7 756.0, 544.0 754.3, 540.0 753.0 C 536.0 751.7, 530.0 750.5, 528.0 750.0" fill="none" stroke="#4f3a2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 486.0 716.0 C 487.8 717.3, 493.2 721.0, 497.0 724.0 C 500.8 727.0, 505.0 730.7, 509.0 734.0 C 513.0 737.3, 516.8 740.7, 521.0 744.0 C 525.2 747.3, 529.5 751.0, 534.0 754.0 C 538.5 757.0, 543.3 759.3, 548.0 762.0 C 552.7 764.7, 557.3 767.5, 562.0 770.0 C 566.7 772.5, 571.7 775.2, 576.0 777.0 C 580.3 778.8, 584.2 779.7, 588.0 781.0 C 591.8 782.3, 595.8 785.2, 599.0 785.0 C 602.2 784.8, 604.8 782.3, 607.0 780.0 C 609.2 777.7, 609.7 773.2, 612.0 771.0 C 614.3 768.8, 619.5 767.7, 621.0 767.0" fill="none" stroke="#4f3a2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 510.0 706.0 C 511.7 707.0, 516.7 710.0, 520.0 712.0 C 523.3 714.0, 527.7 715.0, 530.0 718.0 C 532.3 721.0, 532.3 726.7, 534.0 730.0 C 535.7 733.3, 537.7 737.3, 540.0 738.0 C 542.3 738.7, 547.0 736.7, 548.0 734.0 C 549.0 731.3, 547.7 725.3, 546.0 722.0 C 544.3 718.7, 540.2 716.7, 538.0 714.0 C 535.8 711.3, 532.8 708.3, 533.0 706.0 C 533.2 703.7, 536.5 700.7, 539.0 700.0 C 541.5 699.3, 545.7 700.2, 548.0 702.0 C 550.3 703.8, 552.8 707.8, 553.0 711.0 C 553.2 714.2, 551.3 718.5, 549.0 721.0 C 546.7 723.5, 542.0 724.0, 539.0 726.0 C 536.0 728.0, 532.3 730.0, 531.0 733.0 C 529.7 736.0, 529.5 741.2, 531.0 744.0 C 532.5 746.8, 536.5 748.7, 540.0 750.0 C 543.5 751.3, 550.0 751.7, 552.0 752.0" fill="none" stroke="#4f3a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 606.0 752.0 C 607.8 751.3, 613.3 748.2, 617.0 748.0 C 620.7 747.8, 625.2 749.0, 628.0 751.0 C 630.8 753.0, 633.7 757.0, 634.0 760.0 C 634.3 763.0, 632.5 767.0, 630.0 769.0 C 627.5 771.0, 622.5 772.2, 619.0 772.0 C 615.5 771.8, 611.5 770.0, 609.0 768.0 C 606.5 766.0, 604.8 761.3, 604.0 760.0" fill="none" stroke="#4f3a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 584.0 744.0 C 582.7 741.8, 578.5 735.5, 576.0 731.0 C 573.5 726.5, 570.7 722.0, 569.0 717.0 C 567.3 712.0, 566.7 706.0, 566.0 701.0 C 565.3 696.0, 565.5 691.7, 565.0 687.0 C 564.5 682.3, 563.5 677.5, 563.0 673.0 C 562.5 668.5, 561.7 664.2, 562.0 660.0 C 562.3 655.8, 564.5 650.0, 565.0 648.0" fill="none" stroke="#4f3a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 568.0 642.0 C 567.7 640.7, 565.3 636.3, 566.0 634.0 C 566.7 631.7, 569.0 629.0, 572.0 628.0 C 575.0 627.0, 580.0 628.0, 584.0 628.0 C 588.0 628.0, 592.3 628.2, 596.0 628.0 C 599.7 627.8, 604.3 627.2, 606.0 627.0" fill="none" stroke="#4f3a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="route r-light" data-route="r-light" stroke="#a98c72" fill="none"><path d="M 521.0 242.0 C 519.5 243.0, 515.2 245.7, 512.0 248.0 C 508.8 250.3, 505.7 253.8, 502.0 256.0 C 498.3 258.2, 494.3 259.2, 490.0 261.0 C 485.7 262.8, 480.7 265.0, 476.0 267.0 C 471.3 269.0, 466.3 271.0, 462.0 273.0 C 457.7 275.0, 453.7 277.0, 450.0 279.0 C 446.3 281.0, 443.3 284.7, 440.0 285.0 C 436.7 285.3, 433.5 283.0, 430.0 281.0 C 426.5 279.0, 423.0 274.0, 419.0 273.0 C 415.0 272.0, 409.5 273.3, 406.0 275.0 C 402.5 276.7, 398.0 280.0, 398.0 283.0 C 398.0 286.0, 402.3 290.0, 406.0 293.0 C 409.7 296.0, 415.5 297.8, 420.0 301.0 C 424.5 304.2, 428.8 308.8, 433.0 312.0 C 437.2 315.2, 441.8 316.7, 445.0 320.0 C 448.2 323.3, 451.3 328.3, 452.0 332.0 C 452.7 335.7, 448.3 338.8, 449.0 342.0 C 449.7 345.2, 452.5 348.5, 456.0 351.0 C 459.5 353.5, 464.7 355.5, 470.0 357.0 C 475.3 358.5, 482.2 359.7, 488.0 360.0 C 493.8 360.3, 499.0 360.3, 505.0 359.0 C 511.0 357.7, 517.2 354.2, 524.0 352.0 C 530.8 349.8, 538.7 347.3, 546.0 346.0 C 553.3 344.7, 560.7 343.7, 568.0 344.0 C 575.3 344.3, 582.7 346.7, 590.0 348.0 C 597.3 349.3, 605.0 351.5, 612.0 352.0 C 619.0 352.5, 625.7 352.2, 632.0 351.0 C 638.3 349.8, 644.0 348.2, 650.0 345.0 C 656.0 341.8, 662.0 336.2, 668.0 332.0 C 674.0 327.8, 680.7 323.3, 686.0 320.0 C 691.3 316.7, 695.3 314.7, 700.0 312.0 C 704.7 309.3, 711.7 305.3, 714.0 304.0" fill="none" stroke="#a98c72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 521.0 242.0 C 522.5 241.0, 526.3 237.2, 530.0 236.0 C 533.7 234.8, 538.7 234.5, 543.0 235.0 C 547.3 235.5, 553.7 237.3, 556.0 239.0 C 558.3 240.7, 558.8 243.5, 557.0 245.0 C 555.2 246.5, 549.3 247.8, 545.0 248.0 C 540.7 248.2, 535.0 247.0, 531.0 246.0 C 527.0 245.0, 522.7 242.7, 521.0 242.0" fill="none" stroke="#a98c72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="route r-ochre" data-route="r-ochre" stroke="#c99d60" fill="none"><path d="M 648.0 598.0 C 648.7 600.3, 650.8 607.0, 652.0 612.0 C 653.2 617.0, 654.8 622.5, 655.0 628.0 C 655.2 633.5, 654.2 640.0, 653.0 645.0 C 651.8 650.0, 650.2 653.8, 648.0 658.0 C 645.8 662.2, 642.7 666.0, 640.0 670.0 C 637.3 674.0, 634.2 678.3, 632.0 682.0 C 629.8 685.7, 627.2 689.2, 627.0 692.0 C 626.8 694.8, 628.3 696.8, 631.0 699.0 C 633.7 701.2, 638.2 703.8, 643.0 705.0 C 647.8 706.2, 653.8 706.5, 660.0 706.0 C 666.2 705.5, 673.7 703.2, 680.0 702.0 C 686.3 700.8, 693.0 699.3, 698.0 699.0 C 703.0 698.7, 707.7 699.3, 710.0 700.0 C 712.3 700.7, 713.8 702.0, 712.0 703.0 C 710.2 704.0, 704.3 705.5, 699.0 706.0 C 693.7 706.5, 686.2 705.8, 680.0 706.0 C 673.8 706.2, 667.3 706.0, 662.0 707.0 C 656.7 708.0, 650.7 709.2, 648.0 712.0 C 645.3 714.8, 645.8 719.7, 646.0 724.0 C 646.2 728.3, 649.3 733.7, 649.0 738.0 C 648.7 742.3, 646.7 746.7, 644.0 750.0 C 641.3 753.3, 637.2 756.2, 633.0 758.0 C 628.8 759.8, 623.7 761.2, 619.0 761.0 C 614.3 760.8, 608.7 759.3, 605.0 757.0 C 601.3 754.7, 598.8 750.3, 597.0 747.0 C 595.2 743.7, 593.2 739.7, 594.0 737.0 C 594.8 734.3, 601.7 733.2, 602.0 731.0 C 602.3 728.8, 598.3 725.7, 596.0 724.0 C 593.7 722.3, 589.3 721.5, 588.0 721.0" fill="none" stroke="#c99d60" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 588.0 721.0 C 585.7 723.7, 578.7 732.7, 574.0 737.0 C 569.3 741.3, 565.0 744.2, 560.0 747.0 C 555.0 749.8, 549.7 752.2, 544.0 754.0 C 538.3 755.8, 532.0 757.0, 526.0 758.0 C 520.0 759.0, 514.0 759.7, 508.0 760.0 C 502.0 760.3, 496.0 760.7, 490.0 760.0 C 484.0 759.3, 477.3 757.7, 472.0 756.0 C 466.7 754.3, 462.0 752.3, 458.0 750.0 C 454.0 747.7, 449.7 743.3, 448.0 742.0" fill="none" stroke="#c99d60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 448.0 742.0 C 445.7 741.3, 439.0 739.3, 434.0 738.0 C 429.0 736.7, 423.3 735.0, 418.0 734.0 C 412.7 733.0, 406.5 732.2, 402.0 732.0 C 397.5 731.8, 395.3 731.7, 391.0 733.0 C 386.7 734.3, 380.8 737.2, 376.0 740.0 C 371.2 742.8, 366.3 746.0, 362.0 750.0 C 357.7 754.0, 353.5 759.0, 350.0 764.0 C 346.5 769.0, 342.5 775.0, 341.0 780.0 C 339.5 785.0, 339.2 790.0, 341.0 794.0 C 342.8 798.0, 347.2 801.7, 352.0 804.0 C 356.8 806.3, 363.7 807.3, 370.0 808.0 C 376.3 808.7, 383.3 809.0, 390.0 808.0 C 396.7 807.0, 403.7 804.7, 410.0 802.0 C 416.3 799.3, 423.0 796.0, 428.0 792.0 C 433.0 788.0, 437.0 783.0, 440.0 778.0 C 443.0 773.0, 444.7 768.0, 446.0 762.0 C 447.3 756.0, 447.7 745.3, 448.0 742.0" fill="none" stroke="#c99d60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 448.0 742.0 C 449.0 744.3, 453.3 750.3, 454.0 756.0 C 454.7 761.7, 453.7 769.7, 452.0 776.0 C 450.3 782.3, 447.0 788.0, 444.0 794.0 C 441.0 800.0, 438.0 806.0, 434.0 812.0 C 430.0 818.0, 425.3 825.0, 420.0 830.0 C 414.7 835.0, 408.7 838.7, 402.0 842.0 C 395.3 845.3, 387.7 848.7, 380.0 850.0 C 372.3 851.3, 363.7 850.7, 356.0 850.0 C 348.3 849.3, 341.3 846.7, 334.0 846.0 C 326.7 845.3, 319.3 845.8, 312.0 846.0 C 304.7 846.2, 297.3 846.8, 290.0 847.0 C 282.7 847.2, 275.3 846.8, 268.0 847.0 C 260.7 847.2, 253.0 848.5, 246.0 848.0 C 239.0 847.5, 232.3 845.0, 226.0 844.0 C 219.7 843.0, 214.0 842.3, 208.0 842.0 C 202.0 841.7, 195.3 843.0, 190.0 842.0 C 184.7 841.0, 180.0 839.0, 176.0 836.0 C 172.0 833.0, 169.0 828.3, 166.0 824.0 C 163.0 819.7, 161.0 814.3, 158.0 810.0 C 155.0 805.7, 151.3 802.3, 148.0 798.0 C 144.7 793.7, 140.7 789.0, 138.0 784.0 C 135.3 779.0, 133.7 773.7, 132.0 768.0 C 130.3 762.3, 129.3 756.0, 128.0 750.0 C 126.7 744.0, 125.2 738.0, 124.0 732.0 C 122.8 726.0, 121.7 720.0, 121.0 714.0 C 120.3 708.0, 119.8 702.0, 120.0 696.0 C 120.2 690.0, 120.8 684.0, 122.0 678.0 C 123.2 672.0, 125.3 666.0, 127.0 660.0 C 128.7 654.0, 130.7 648.0, 132.0 642.0 C 133.3 636.0, 134.2 630.0, 135.0 624.0 C 135.8 618.0, 136.3 612.0, 137.0 606.0 C 137.7 600.0, 138.7 594.0, 139.0 588.0 C 139.3 582.0, 139.7 576.0, 139.0 570.0 C 138.3 564.0, 136.3 558.0, 135.0 552.0 C 133.7 546.0, 132.2 540.0, 131.0 534.0 C 129.8 528.0, 128.2 522.0, 128.0 516.0 C 127.8 510.0, 128.7 503.3, 130.0 498.0 C 131.3 492.7, 134.0 487.7, 136.0 484.0 C 138.0 480.3, 141.0 477.3, 142.0 476.0" fill="none" stroke="#c99d60" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 140.0 762.0 C 140.3 758.7, 141.3 748.7, 142.0 742.0 C 142.7 735.3, 143.3 728.7, 144.0 722.0 C 144.7 715.3, 145.5 708.7, 146.0 702.0 C 146.5 695.3, 147.0 688.7, 147.0 682.0 C 147.0 675.3, 146.5 668.7, 146.0 662.0 C 145.5 655.3, 144.7 648.7, 144.0 642.0 C 143.3 635.3, 142.5 628.7, 142.0 622.0 C 141.5 615.3, 141.5 608.7, 141.0 602.0 C 140.5 595.3, 140.0 588.7, 139.0 582.0 C 138.0 575.3, 136.2 568.3, 135.0 562.0 C 133.8 555.7, 132.8 550.0, 132.0 544.0 C 131.2 538.0, 130.2 532.0, 130.0 526.0 C 129.8 520.0, 130.0 513.7, 131.0 508.0 C 132.0 502.3, 134.2 497.0, 136.0 492.0 C 137.8 487.0, 141.0 480.3, 142.0 478.0" fill="none" stroke="#c99d60" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 126.0 484.0 C 123.3 485.3, 115.3 489.0, 110.0 492.0 C 104.7 495.0, 98.8 498.0, 94.0 502.0 C 89.2 506.0, 84.5 510.7, 81.0 516.0 C 77.5 521.3, 74.7 527.7, 73.0 534.0 C 71.3 540.3, 70.7 547.3, 71.0 554.0 C 71.3 560.7, 73.3 567.3, 75.0 574.0 C 76.7 580.7, 79.2 587.3, 81.0 594.0 C 82.8 600.7, 85.0 607.3, 86.0 614.0 C 87.0 620.7, 87.0 627.3, 87.0 634.0 C 87.0 640.7, 85.7 647.3, 86.0 654.0 C 86.3 660.7, 87.7 667.3, 89.0 674.0 C 90.3 680.7, 92.2 687.7, 94.0 694.0 C 95.8 700.3, 97.7 706.0, 100.0 712.0 C 102.3 718.0, 105.0 724.0, 108.0 730.0 C 111.0 736.0, 114.7 742.0, 118.0 748.0 C 121.3 754.0, 124.3 760.0, 128.0 766.0 C 131.7 772.0, 136.0 778.0, 140.0 784.0 C 144.0 790.0, 148.3 796.3, 152.0 802.0 C 155.7 807.7, 158.7 813.0, 162.0 818.0 C 165.3 823.0, 168.3 827.7, 172.0 832.0 C 175.7 836.3, 179.3 841.3, 184.0 844.0 C 188.7 846.7, 194.0 847.8, 200.0 848.0 C 206.0 848.2, 213.3 845.2, 220.0 845.0 C 226.7 844.8, 233.7 846.2, 240.0 847.0 C 246.3 847.8, 252.0 849.8, 258.0 850.0 C 264.0 850.2, 273.0 848.3, 276.0 848.0" fill="none" stroke="#c99d60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 381.0 305.0 C 383.5 307.5, 390.8 315.3, 396.0 320.0 C 401.2 324.7, 406.7 329.2, 412.0 333.0 C 417.3 336.8, 422.7 340.2, 428.0 343.0 C 433.3 345.8, 439.0 348.3, 444.0 350.0 C 449.0 351.7, 455.5 354.0, 458.0 353.0 C 460.5 352.0, 460.8 346.8, 459.0 344.0 C 457.2 341.2, 451.5 338.0, 447.0 336.0 C 442.5 334.0, 436.5 332.3, 432.0 332.0 C 427.5 331.7, 423.0 332.2, 420.0 334.0 C 417.0 335.8, 414.0 339.7, 414.0 343.0 C 414.0 346.3, 416.7 351.0, 420.0 354.0 C 423.3 357.0, 429.2 359.5, 434.0 361.0 C 438.8 362.5, 446.5 362.7, 449.0 363.0" fill="none" stroke="#c99d60" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="route r-ochre" stroke="#c99d60" fill="none"><path d="M 140.0 762.0 C 140.0 761.6, 139.9 756.8, 140.0 756.0 C 140.1 755.2, 140.9 750.4, 141.0 750.0" fill="none" stroke="#c99d60" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-arrOchre)"/></g>
+<g class="route r-mauve" data-route="r-mauve" stroke="#a0595f" fill="none"><path d="M 130.0 472.0 C 133.3 470.3, 142.3 465.7, 150.0 462.0 C 157.7 458.3, 167.7 453.7, 176.0 450.0 C 184.3 446.3, 192.0 443.3, 200.0 440.0 C 208.0 436.7, 216.3 433.3, 224.0 430.0 C 231.7 426.7, 239.0 423.3, 246.0 420.0 C 253.0 416.7, 259.8 413.0, 266.0 410.0 C 272.2 407.0, 278.3 404.7, 283.0 402.0 C 287.7 399.3, 291.3 397.3, 294.0 394.0 C 296.7 390.7, 298.0 386.3, 299.0 382.0 C 300.0 377.7, 299.2 372.5, 300.0 368.0 C 300.8 363.5, 301.0 359.0, 304.0 355.0 C 307.0 351.0, 313.3 347.5, 318.0 344.0 C 322.7 340.5, 327.7 336.3, 332.0 334.0 C 336.3 331.7, 340.2 331.5, 344.0 330.0 C 347.8 328.5, 351.3 327.3, 355.0 325.0 C 358.7 322.7, 363.5 319.3, 366.0 316.0 C 368.5 312.7, 370.3 308.5, 370.0 305.0 C 369.7 301.5, 364.2 298.8, 364.0 295.0 C 363.8 291.2, 366.2 286.0, 369.0 282.0 C 371.8 278.0, 376.5 274.8, 381.0 271.0 C 385.5 267.2, 390.8 262.7, 396.0 259.0 C 401.2 255.3, 406.8 251.8, 412.0 249.0 C 417.2 246.2, 422.3 244.3, 427.0 242.0 C 431.7 239.7, 435.8 237.2, 440.0 235.0 C 444.2 232.8, 448.3 231.0, 452.0 229.0 C 455.7 227.0, 459.7 225.5, 462.0 223.0 C 464.3 220.5, 465.0 217.5, 466.0 214.0 C 467.0 210.5, 468.2 205.7, 468.0 202.0 C 467.8 198.3, 467.0 195.2, 465.0 192.0 C 463.0 188.8, 459.8 185.3, 456.0 183.0 C 452.2 180.7, 447.0 178.8, 442.0 178.0 C 437.0 177.2, 431.3 177.3, 426.0 178.0 C 420.7 178.7, 415.2 181.0, 410.0 182.0 C 404.8 183.0, 399.8 182.8, 395.0 184.0 C 390.2 185.2, 384.7 186.5, 381.0 189.0 C 377.3 191.5, 374.8 195.0, 373.0 199.0 C 371.2 203.0, 370.2 208.0, 370.0 213.0 C 369.8 218.0, 371.0 224.0, 372.0 229.0 C 373.0 234.0, 375.3 240.7, 376.0 243.0" fill="none" stroke="#a0595f" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 427.0 190.0 C 427.7 192.0, 430.5 198.0, 431.0 202.0 C 431.5 206.0, 430.8 210.0, 430.0 214.0 C 429.2 218.0, 427.7 222.0, 426.0 226.0 C 424.3 230.0, 421.0 236.0, 420.0 238.0" fill="none" stroke="#a0595f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 354.0 298.0 C 351.3 297.5, 343.3 295.0, 338.0 295.0 C 332.7 295.0, 327.3 296.3, 322.0 298.0 C 316.7 299.7, 310.3 302.7, 306.0 305.0 C 301.7 307.3, 296.7 309.8, 296.0 312.0 C 295.3 314.2, 298.7 317.0, 302.0 318.0 C 305.3 319.0, 311.0 318.8, 316.0 318.0 C 321.0 317.2, 327.0 314.2, 332.0 313.0 C 337.0 311.8, 341.7 310.5, 346.0 311.0 C 350.3 311.5, 356.0 315.2, 358.0 316.0" fill="none" stroke="#a0595f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="route r-mauve" fill="none"><path d="M 375.0 242.0 C 375.1 242.2, 376.8 245.7, 377.0 246.0 C 377.2 246.3, 378.9 248.8, 379.0 249.0" fill="none" stroke="#a0595f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-arrMauve)"/><path d="M 420.0 237.0 C 419.9 237.2, 418.2 240.6, 418.0 241.0 C 417.8 241.4, 416.1 244.8, 416.0 245.0" fill="none" stroke="#a0595f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-arrMauve)"/></g>
+<g class="route r-red" data-route="r-red" stroke="#9c2f2b" fill="none"><path d="M 934.0 798.0 C 932.0 799.7, 926.3 805.0, 922.0 808.0 C 917.7 811.0, 913.0 813.7, 908.0 816.0 C 903.0 818.3, 897.3 820.0, 892.0 822.0 C 886.7 824.0, 881.7 826.3, 876.0 828.0 C 870.3 829.7, 864.3 831.2, 858.0 832.0 C 851.7 832.8, 844.3 833.2, 838.0 833.0 C 831.7 832.8, 826.0 832.0, 820.0 831.0 C 814.0 830.0, 808.0 828.3, 802.0 827.0 C 796.0 825.7, 789.7 824.2, 784.0 823.0 C 778.3 821.8, 773.3 820.2, 768.0 820.0 C 762.7 819.8, 757.0 821.3, 752.0 822.0 C 747.0 822.7, 742.7 824.3, 738.0 824.0 C 733.3 823.7, 728.3 821.5, 724.0 820.0 C 719.7 818.5, 716.0 816.5, 712.0 815.0 C 708.0 813.5, 704.0 812.5, 700.0 811.0 C 696.0 809.5, 692.0 807.7, 688.0 806.0 C 684.0 804.3, 680.0 802.5, 676.0 801.0 C 672.0 799.5, 667.8 798.2, 664.0 797.0 C 660.2 795.8, 656.7 795.5, 653.0 794.0 C 649.3 792.5, 645.8 790.2, 642.0 788.0 C 638.2 785.8, 634.0 783.3, 630.0 781.0 C 626.0 778.7, 622.0 775.7, 618.0 774.0 C 614.0 772.3, 610.0 771.3, 606.0 771.0 C 602.0 770.7, 598.0 771.7, 594.0 772.0 C 590.0 772.3, 586.0 773.5, 582.0 773.0 C 578.0 772.5, 573.8 770.8, 570.0 769.0 C 566.2 767.2, 562.3 765.2, 559.0 762.0 C 555.7 758.8, 552.8 753.5, 550.0 750.0 C 547.2 746.5, 545.3 743.8, 542.0 741.0 C 538.7 738.2, 533.7 735.7, 530.0 733.0 C 526.3 730.3, 523.3 727.5, 520.0 725.0 C 516.7 722.5, 513.3 720.0, 510.0 718.0 C 506.7 716.0, 503.3 714.5, 500.0 713.0 C 496.7 711.5, 493.0 709.8, 490.0 709.0 C 487.0 708.2, 485.2 706.0, 482.0 708.0 C 478.8 710.0, 474.0 716.8, 471.0 721.0 C 468.0 725.2, 466.2 729.0, 464.0 733.0 C 461.8 737.0, 458.3 741.0, 458.0 745.0 C 457.7 749.0, 459.8 753.5, 462.0 757.0 C 464.2 760.5, 469.5 762.7, 471.0 766.0 C 472.5 769.3, 472.3 773.2, 471.0 777.0 C 469.7 780.8, 466.3 785.3, 463.0 789.0 C 459.7 792.7, 455.2 795.3, 451.0 799.0 C 446.8 802.7, 442.8 807.2, 438.0 811.0 C 433.2 814.8, 427.5 818.3, 422.0 822.0 C 416.5 825.7, 410.7 830.3, 405.0 833.0 C 399.3 835.7, 393.8 838.2, 388.0 838.0 C 382.2 837.8, 376.0 834.7, 370.0 832.0 C 364.0 829.3, 358.0 824.0, 352.0 822.0 C 346.0 820.0, 340.0 819.3, 334.0 820.0 C 328.0 820.7, 322.0 824.2, 316.0 826.0 C 310.0 827.8, 304.0 830.3, 298.0 831.0 C 292.0 831.7, 286.0 831.5, 280.0 830.0 C 274.0 828.5, 266.8 825.2, 262.0 822.0 C 257.2 818.8, 253.5 815.0, 251.0 811.0 C 248.5 807.0, 247.7 802.0, 247.0 798.0 C 246.3 794.0, 246.8 791.7, 247.0 787.0 C 247.2 782.3, 247.2 776.2, 248.0 770.0 C 248.8 763.8, 251.7 756.7, 252.0 750.0 C 252.3 743.3, 251.3 736.0, 250.0 730.0 C 248.7 724.0, 246.0 719.0, 244.0 714.0 C 242.0 709.0, 239.3 705.0, 238.0 700.0 C 236.7 695.0, 236.0 689.7, 236.0 684.0 C 236.0 678.3, 237.3 672.0, 238.0 666.0 C 238.7 660.0, 239.2 654.5, 240.0 648.0 C 240.8 641.5, 243.0 632.3, 243.0 627.0 C 243.0 621.7, 240.8 619.5, 240.0 616.0 C 239.2 612.5, 238.0 609.3, 238.0 606.0 C 238.0 602.7, 239.2 599.5, 240.0 596.0 C 240.8 592.5, 242.8 588.7, 243.0 585.0 C 243.2 581.3, 240.5 577.7, 241.0 574.0 C 241.5 570.3, 243.5 566.3, 246.0 563.0 C 248.5 559.7, 253.3 557.0, 256.0 554.0 C 258.7 551.0, 259.7 548.2, 262.0 545.0 C 264.3 541.8, 267.0 538.7, 270.0 535.0 C 273.0 531.3, 277.5 527.7, 280.0 523.0 C 282.5 518.3, 283.2 512.3, 285.0 507.0 C 286.8 501.7, 289.2 496.3, 291.0 491.0 C 292.8 485.7, 294.7 480.3, 296.0 475.0 C 297.3 469.7, 298.2 464.3, 299.0 459.0 C 299.8 453.7, 300.3 448.3, 301.0 443.0 C 301.7 437.7, 302.7 432.2, 303.0 427.0 C 303.3 421.8, 303.5 416.5, 303.0 412.0 C 302.5 407.5, 301.2 404.3, 300.0 400.0 C 298.8 395.7, 297.5 390.5, 296.0 386.0 C 294.5 381.5, 291.3 377.8, 291.0 373.0 C 290.7 368.2, 291.2 361.3, 294.0 357.0 C 296.8 352.7, 303.7 350.0, 308.0 347.0 C 312.3 344.0, 316.0 341.2, 320.0 339.0 C 324.0 336.8, 328.0 335.5, 332.0 334.0 C 336.0 332.5, 340.2 331.5, 344.0 330.0 C 347.8 328.5, 351.3 327.3, 355.0 325.0 C 358.7 322.7, 363.5 319.3, 366.0 316.0 C 368.5 312.7, 370.3 308.5, 370.0 305.0 C 369.7 301.5, 364.2 298.8, 364.0 295.0 C 363.8 291.2, 366.2 286.0, 369.0 282.0 C 371.8 278.0, 376.5 274.8, 381.0 271.0 C 385.5 267.2, 390.7 262.7, 396.0 259.0 C 401.3 255.3, 407.5 251.8, 413.0 249.0 C 418.5 246.2, 423.7 244.5, 429.0 242.0 C 434.3 239.5, 440.2 236.3, 445.0 234.0 C 449.8 231.7, 454.2 230.2, 458.0 228.0 C 461.8 225.8, 465.7 224.0, 468.0 221.0 C 470.3 218.0, 471.2 214.2, 472.0 210.0 C 472.8 205.8, 472.2 200.7, 473.0 196.0 C 473.8 191.3, 475.0 186.0, 477.0 182.0 C 479.0 178.0, 481.7 174.8, 485.0 172.0 C 488.3 169.2, 492.8 167.0, 497.0 165.0 C 501.2 163.0, 506.0 161.5, 510.0 160.0 C 514.0 158.5, 517.3 157.2, 521.0 156.0 C 524.7 154.8, 530.2 153.5, 532.0 153.0" fill="none" stroke="#9c2f2b" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 421.0 676.0 C 423.5 674.0, 430.8 667.2, 436.0 664.0 C 441.2 660.8, 447.0 657.8, 452.0 657.0 C 457.0 656.2, 462.3 656.8, 466.0 659.0 C 469.7 661.2, 472.5 665.8, 474.0 670.0 C 475.5 674.2, 475.0 679.3, 475.0 684.0 C 475.0 688.7, 474.2 695.7, 474.0 698.0" fill="none" stroke="#9c2f2b" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 423.0 683.0 C 425.5 681.0, 432.8 674.3, 438.0 671.0 C 443.2 667.7, 449.2 663.8, 454.0 663.0 C 458.8 662.2, 463.8 663.5, 467.0 666.0 C 470.2 668.5, 471.8 673.7, 473.0 678.0 C 474.2 682.3, 473.8 689.7, 474.0 692.0" fill="none" stroke="#9c2f2b" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 421.0 690.0 C 423.5 688.3, 431.2 682.8, 436.0 680.0 C 440.8 677.2, 445.7 674.0, 450.0 673.0 C 454.3 672.0, 458.8 672.3, 462.0 674.0 C 465.2 675.7, 467.3 679.7, 469.0 683.0 C 470.7 686.3, 471.5 692.2, 472.0 694.0" fill="none" stroke="#9c2f2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 372.0 682.0 C 375.3 682.0, 385.7 681.7, 392.0 682.0 C 398.3 682.3, 407.0 683.7, 410.0 684.0" fill="none" stroke="#9c2f2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 378.0 699.0 C 381.0 699.0, 390.7 699.3, 396.0 699.0 C 401.3 698.7, 407.7 697.3, 410.0 697.0" fill="none" stroke="#9c2f2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M 892.0 818.0 C 893.7 817.0, 898.7 814.7, 902.0 812.0 C 905.3 809.3, 908.8 805.3, 912.0 802.0 C 915.2 798.7, 918.2 795.0, 921.0 792.0 C 923.8 789.0, 927.7 785.3, 929.0 784.0" fill="none" stroke="#9c2f2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="r-red"/>
+<path d="M 896.0 825.0 C 898.7 824.5, 906.7 823.8, 912.0 822.0 C 917.3 820.2, 922.7 817.3, 928.0 814.0 C 933.3 810.7, 939.3 805.7, 944.0 802.0 C 948.7 798.3, 954.0 793.7, 956.0 792.0" fill="none" stroke="#9c2f2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="r-red"/>
+<g class="route r-red" fill="none"><path d="M 520.0 156.0 C 520.4 155.9, 525.1 155.2, 526.0 155.0 C 526.9 154.8, 532.5 153.1, 533.0 153.0" fill="none" stroke="#9c2f2b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-arrRed)"/></g>
+<g class="route r-brown" fill="none"><path d="M 562.0 660.0 C 562.1 659.5, 562.8 652.9, 563.0 652.0 C 563.2 651.1, 564.9 646.4, 565.0 646.0" fill="none" stroke="#4f3a2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-arrBrown)"/><path d="M 596.0 628.0 C 596.4 627.9, 601.1 627.1, 602.0 627.0 C 602.9 626.9, 608.5 626.1, 609.0 626.0" fill="none" stroke="#4f3a2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-arrBrown)"/></g>
+</g>
+<g id="m-nodes" filter="url(#m-relief)">
+<circle class="nd" cx="540" cy="154" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="537.4" cy="151.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="303" cy="412" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="300.4" cy="409.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="332" cy="334" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="329.4" cy="331.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="129" cy="470" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="126.4" cy="467.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="259" cy="553" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="256.4" cy="550.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="243" cy="585" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="240.4" cy="582.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="243" cy="627" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="240.4" cy="624.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="413" cy="682" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="410.4" cy="679.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="391" cy="733" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="388.4" cy="730.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="476" cy="712" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="473.4" cy="709.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="653" cy="797" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="650.4" cy="794.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<circle class="nd" cx="247" cy="787" r="10.5" fill="#f0d064" stroke="#6b4a2c" stroke-width="2.6"/>
+<circle cx="244.4" cy="784.2" r="3.4" fill="#fbe9a8" opacity=".85"/>
+<polygon class="st" points="365.0,237.0 368.7,246.9 379.3,247.4 371.0,253.9 373.8,264.1 365.0,258.3 356.2,264.1 359.0,253.9 350.7,247.4 361.3,246.9" fill="#963c46" stroke="#6f2a33" stroke-width="1.6" filter="url(#m-relief)"/>
+<polygon class="st" points="933.0,757.0 937.4,768.9 950.1,769.4 940.2,777.3 943.6,789.6 933.0,782.6 922.4,789.6 925.8,777.3 915.9,769.4 928.6,768.9" fill="#963c46" stroke="#6f2a33" stroke-width="1.6" filter="url(#m-relief)"/>
+</g>
+<g id="m-labels">
+<text x="936" y="746" font-size="19" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">长征开始</text>
+<text x="681" y="775" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">血战湘江</text>
+<text x="527" y="691" font-size="17" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">遵义会议</text>
+<text x="392" y="662" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">四渡赤水</text>
+<text x="386" y="765" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">转战乌蒙山</text>
+<text x="170" y="792" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">巧渡金沙江</text>
+<text x="180" y="634" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">强渡大渡河</text>
+<text x="180" y="590" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">飞夺泸定桥</text>
+<text x="197" y="550" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">翻越夹金山</text>
+<text x="103" y="453" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">甘孜会师</text>
+<text x="331" y="393" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">过草地</text>
+<text x="272" y="337" font-size="18" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">激战腊子口</text>
+<text x="287" y="258" font-size="17" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">长征全面结束</text>
+<text x="594" y="195" font-size="17" text-anchor="middle" fill="#2b2520" font-family="'STXingkai','华文行楷','KaiTi',serif" class="ev" stroke="#2b2520" stroke-width="0.55" paint-order="stroke">中央红军长征胜利</text>
+<text x="556" y="128" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">吴起镇</text>
+<text x="967" y="777" font-size="15" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">瑞金</text>
+<text x="399" y="291" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">陇西</text>
+<text x="312" y="432.0" font-size="13" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">松</text><text x="312" y="447.1" font-size="13" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">潘</text>
+<text x="294" y="531" font-size="13" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">懋功</text>
+<text x="250" y="695" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">西昌</text>
+<text x="212" y="757" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">会理</text>
+<text x="281" y="787" font-size="13" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">皎平渡</text>
+<text x="272" y="867" font-size="15" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">昆明</text>
+<text x="391" y="716" font-size="13" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">毕节</text>
+<text x="486" y="728.0" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">遵</text><text x="486" y="744.2" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">义</text>
+<text x="458" y="767.0" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">贵</text><text x="458" y="783.2" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">阳</text>
+<text x="584" y="797.0" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">黎</text><text x="584" y="813.2" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">平</text>
+<text x="608" y="738.0" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">通</text><text x="608" y="754.2" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">道</text>
+<text x="392" y="229.0" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">会</text><text x="392" y="245.2" font-size="14" text-anchor="middle" fill="#35302a" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">宁</text>
+</g>
+<g id="m-title" filter="url(#m-titleShadow)">
+<text x="858" y="338" font-size="272" text-anchor="middle" fill="url(#m-titleGrad)" font-family="'STXingkai','华文行楷','KaiTi',serif" stroke="#8f1a18" stroke-width="8" stroke-linejoin="round" paint-order="stroke">长</text>
+<text x="868" y="660" font-size="272" text-anchor="middle" fill="url(#m-titleGrad)" font-family="'STXingkai','华文行楷','KaiTi',serif" stroke="#8f1a18" stroke-width="8" stroke-linejoin="round" paint-order="stroke">征</text>
+</g>
+<g id="m-legend">
+<rect x="128" y="870" width="544" height="94" rx="6" fill="#efe3d1" fill-opacity=".72" stroke="#a5846a" stroke-width="1.6"/>
+<rect x="141" y="877" width="42" height="80" rx="4" fill="none" stroke="#8f6a50" stroke-width="1.6"/>
+<text x="162" y="899" font-size="21" text-anchor="middle" fill="#4a3a2c" font-family="'STXingkai','华文行楷','KaiTi',serif" font-weight="bold">图</text>
+<text x="162" y="946" font-size="21" text-anchor="middle" fill="#4a3a2c" font-family="'STXingkai','华文行楷','KaiTi',serif" font-weight="bold">例</text>
+<g class="leg" data-route="r-red"><path d="M 200.0 890.0 C 201.9 890.0, 215.2 889.6, 219.0 889.6 C 222.8 889.6, 236.1 890.0, 238.0 890.0" fill="none" stroke="#9c2f2b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="236,885 250,890 236,895" fill="#9c2f2b"/><text x="250" y="895" font-size="15" text-anchor="start" fill="#3a3128" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">红一方面军长征路线</text></g>
+<g class="leg" data-route="r-ochre"><path d="M 200.0 911.0 C 201.9 911.0, 215.2 910.6, 219.0 910.6 C 222.8 910.6, 236.1 911.0, 238.0 911.0" fill="none" stroke="#c99d60" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="236,906 250,911 236,916" fill="#c99d60"/><text x="250" y="916" font-size="15" text-anchor="start" fill="#3a3128" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">红二方面军长征路线</text></g>
+<g class="leg" data-route="r-purple"><path d="M 200.0 933.0 C 201.9 933.0, 215.2 932.6, 219.0 932.6 C 222.8 932.6, 236.1 933.0, 238.0 933.0" fill="none" stroke="#84577c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="236,928 250,933 236,938" fill="#84577c"/><text x="250" y="938" font-size="15" text-anchor="start" fill="#3a3128" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">红四方面军长征路线</text></g>
+<g class="leg" data-route="r-mauve"><path d="M 456.0 890.0 C 457.9 890.0, 471.2 889.6, 475.0 889.6 C 478.8 889.6, 492.1 890.0, 494.0 890.0" fill="none" stroke="#a0595f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="492,885 506,890 492,895" fill="#a0595f"/><text x="506" y="895" font-size="15" text-anchor="start" fill="#3a3128" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">红二、四方面军长征路线</text></g>
+<g class="leg" data-route="r-brn"><path d="M 456.0 911.0 C 457.9 911.0, 471.2 910.6, 475.0 910.6 C 478.8 910.6, 492.1 911.0, 494.0 911.0" fill="none" stroke="#4f3a2b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="492,906 506,911 492,916" fill="#4f3a2b"/><text x="506" y="916" font-size="15" text-anchor="start" fill="#3a3128" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">红六军团长征路线</text></g>
+<g class="leg" data-route="r-light"><path d="M 456.0 933.0 C 457.9 933.0, 471.2 932.6, 475.0 932.6 C 478.8 932.6, 492.1 933.0, 494.0 933.0" fill="none" stroke="#a98c72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="492,928 506,933 492,938" fill="#a98c72"/><text x="506" y="938" font-size="15" text-anchor="start" fill="#3a3128" font-family="'STKaiti','KaiTi','Noto Serif SC',serif">红二十五军长征路线</text></g>
+</g>
+<rect x="0" y="0" width="1080" height="1108" filter="url(#m-grainF)" opacity="0.055" style="pointer-events:none"/>
+<rect x="0" y="0" width="1080" height="1108" fill="url(#m-vig)" style="pointer-events:none"/>
+</svg>
+<!--MAP:END--></div>
+  <div class="cover-text">
+    <p class="kicker">数据新闻 · 纪念红军长征胜利90周年</p>
+    <h1 class="title">一条走了<br><em>90</em>年的路</h1>
+    <p class="subtitle">四组数据，看长征文化如何“走出”沿线15省</p>
+    <p class="cover-dek">90年前，8.6万人从于都出发，走了二万五千里，纵横十余省。<br>90年后，这条路正在被重新“走”一遍。</p>
+    <p class="cover-meta"><span>数据采集截至 2026年12月</span><span>｜</span><span>纪念地 · 影视演艺 · 短视频 · 研学</span></p>
+    <p class="cover-meta"><span>制作：王国娟（2023106043）</span><span>｜</span><span>指导老师：魏潇然</span></p>
+  </div>
+</header>
+<script>
+(function(){
+  var art = document.getElementById('coverArt');
+  if (!art) { return; }
+  var legs = art.querySelectorAll('#m-legend .leg');
+  var routes = art.querySelectorAll('#m-routes .route');
+  function focus(cls){
+    routes.forEach(function(r){ r.classList.toggle('dim', r.getAttribute('data-route') !== cls); });
+  }
+  function clear(){ routes.forEach(function(r){ r.classList.remove('dim'); }); }
+  legs.forEach(function(g){
+    var cls = g.getAttribute('data-route');
+    g.addEventListener('mouseenter', function(){ focus(cls); });
+    g.addEventListener('mouseleave', clear);
+    g.addEventListener('click', function(){ if (g.classList.toggle('on')) { focus(cls); } else { clear(); } });
+  });
+})();
+</script>
+
+<!-- ================= 目录 ================= -->
+<nav class="toc" aria-label="目录">
+  <div class="toc-inner wrap">
+    <a href="#intro">引言</a>
+    <a href="#photos">影像</a>
+    <a href="#thennow">对照</a>
+    <a href="#ch1">01 纪念地</a>
+    <a href="#ch2">02 影视演艺</a>
+    <a href="#ch3">03 短视频</a>
+    <a href="#ch4">04 研学</a>
+    <a href="#ch5">05 机制</a>
+    <a href="#ch6">06 影响与反思</a>
+    <a href="#end">结语</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 引言 ================= -->
+<section id="intro" class="lead reveal">
+  <div class="ch-head">
+    <div class="ch-num">00</div>
+    <div>
+      <h2>引言：一条从课本里“走出来”的路线</h2>
+    </div>
+  </div>
+
+  <p>1934年10月，8.6万余名中央红军指战员在于都河畔集结出发。此后两年，他们跨过24条大河，翻越18座大山，走过二万五千里，纵横十余省，于1936年10月在会宁、将台堡会师。这是中国近代史上最著名的一次跨省迁徙。</p>
+
+  <p>90年后，这条路线没有沉入史书，反而以另一种方式“热闹”起来。遵义会议会址一年涌进<strong>853.49万人次</strong>，每4个游客里有3个来自省外（省外占比<strong>75.3%</strong>）；一部叫《遵义三日》的文献纪录片，全网触达<strong>2.3亿人次</strong>，年轻用户占了35.9%；一部叫《青春的长征》的微纪录片，话题传播量破了<strong>18亿次</strong>；湖南韶山一场叫做“我的韶山行”的研学活动，累计接待师生<strong>125万人次</strong>，又带动了294.6万人次的社会化研学。</p>
+
+  <p><span class="hl">90年前，人走这条路；90年后，这条路在往人心里走。</span>把它搬动起来的，是四个“搬运工”——去现场的人、刷手机的人、买单的人、办课程和建公园的人。纪念地、影视演艺、短视频、研学，我们沿着这条路，看看这场跨越90年的“文化流动”到底流到了哪里，又流经了谁。</p>
+
+  <div class="stat-row">
+    <div class="stat"><b>853.49<span style="font-size:14px;font-family:'Noto Serif SC',serif"> 万</span></b><span>遵义会议会址 2025年接待游客</span></div>
+    <div class="stat"><b>75.3<span style="font-size:14px;font-family:'Noto Serif SC',serif"> %</span></b><span>会址 2026年省外游客占比</span></div>
+    <div class="stat"><b>25.9<span style="font-size:14px;font-family:'Noto Serif SC',serif"> 亿</span></b><span>《青春的长征》全网传播总量</span></div>
+    <div class="stat"><b>1650<span style="font-size:14px;font-family:'Noto Serif SC',serif"> 场+</span></b><span>《飞夺泸定桥》累计演出</span></div>
+  </div>
+</section>
+
+<!-- ================= 影像志 ================= -->
+<section id="photos" class="reveal photo-essay">
+  <div class="pe-head">
+    <span class="fig-no">影像志 · PHOTO ESSAY</span>
+    <h2>从于都河到将台堡：六个坐标的今天</h2>
+  </div>
+
+  <div class="photo-grid">
+    <figure class="shot w7" tabindex="0" role="button" aria-label="放大查看：江西于都长征渡口" data-title="江西于都 · 长征渡口" data-note="1934年10月，8.6万余名中央红军从于都河畔集结出发。2025年，中央红军长征集结出发地纪念园接待游客482.69万人次、各类团队1万多批次。照片中“长征渡口”石碑立于河岸，身后是连成一排的浮桥与于都县城。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/yudu.jpg" alt="于都河畔的“长征渡口”石碑与连成一排的浮桥" loading="lazy" width="1000" height="667"></div>
+      <figcaption>
+        <span class="cap-t">于都 · 长征渡口<small>江西</small></span>
+        <span class="cap-s">1934年10月，8.6万余名中央红军从于都河畔出发，于都河上的浮桥是“长征第一渡”最有名的意象。2025年，中央红军长征集结出发地纪念园接待游客 <strong>482.69万人次</strong>、各类团队1万多批次。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot w5" tabindex="0" role="button" aria-label="放大查看：贵州遵义会议会址" data-title="贵州遵义 · 遵义会议会址" data-note="2025年，遵义会议会址全年接待游客853.49万人次；2026年截至7月27日已超414.38万人次，省外游客占比75.3%，20—45岁游客占50.4%。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/zunyi.jpg" alt="遵义会议会址：灰砖二层小楼与门前的老树" loading="lazy" width="800" height="533"></div>
+      <figcaption>
+        <span class="cap-t">遵义 · 遵义会议会址<small>贵州</small></span>
+        <span class="cap-s">2025年，这栋灰砖小楼接待游客 <strong>853.49万人次</strong>；2026年截至7月27日已超414.38万人次，省外游客占 <strong>75.3%</strong>。门前的老树，看过排队的人从早到晚。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot w5" tabindex="0" role="button" aria-label="放大查看：四川泸定桥" data-title="四川泸定 · 泸定桥" data-note="13根铁索横跨大渡河。2025年，泸定县累计接待游客超570万人次、旅游综合收入超63亿元；舞台剧《飞夺泸定桥》自2018年首演至今演出超1650场。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/luding.jpg" alt="泸定桥：横跨大渡河的铁索与木板桥面" loading="lazy" width="800" height="532"></div>
+      <figcaption>
+        <span class="cap-t">泸定 · 泸定桥<small>四川</small></span>
+        <span class="cap-s">13根铁索横跨大渡河，木板一块块铺在铁索上。2025年，泸定县接待游客超 <strong>570万人次</strong>、旅游综合收入超63亿元；舞台剧《飞夺泸定桥》累计演出超 <strong>1650场</strong>。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot w7" tabindex="0" role="button" aria-label="放大查看：四川夹金山盘山公路" data-title="四川夹金山 · 云海上的盘山路" data-note="1935年6月，中央红军翻越长征途中第一座大雪山夹金山。当年靠双脚翻过的山脊，如今有一条盘山公路直上云端。2024年，宝兴县红军长征翻越夹金山纪念馆接待游客33.13万人次。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/jiajinshan.jpg" alt="夹金山：云海之上蜿蜒的盘山公路与残雪" loading="lazy" width="1024" height="626"></div>
+      <figcaption>
+        <span class="cap-t">夹金山 · 云海上的盘山路<small>四川</small></span>
+        <span class="cap-s">1935年6月，中央红军翻越的第一座大雪山。当年靠双脚翻过的山脊，如今有一条公路直上云端。2024年，宝兴县红军长征翻越夹金山纪念馆接待游客33.13万人次。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot w6" tabindex="0" role="button" aria-label="放大查看：甘肃哈达铺红军长征纪念馆" data-title="甘肃宕昌 · 哈达铺红军长征纪念馆" data-note="1935年9月，红军在哈达铺休整、看报，从报纸上得知陕北有红军和根据地，哈达铺因此被称作“长征途中的加油站”。纪念馆前的广场上铺着一颗巨大的红五星。2026年上半年，哈达铺红色景区接待游客51.45万人次，研学团队占比超六成。图／新华社公开报道资料图">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/hadapu.jpg" alt="哈达铺红军长征纪念馆：门楼前的广场上铺着一颗巨大的红五星" loading="lazy" width="1002" height="751"></div>
+      <figcaption>
+        <span class="cap-t">哈达铺 · 红星广场<small>甘肃宕昌</small></span>
+        <span class="cap-s">1935年9月，红军在哈达铺休整、看报，从报纸上得知陕北有红军和根据地，这里因此被叫作“长征途中的加油站”。今天，纪念馆前的红星广场和“一笼蒸馍”的故事一起，成了短视频里的热话题；2026年上半年，哈达铺红色景区接待游客51.45万人次，研学团队占比超六成。</span>
+        <span class="cap-src">图／新华社公开报道资料图</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot w6" tabindex="0" role="button" aria-label="放大查看：宁夏西吉将台堡红军长征会师纪念园" data-title="宁夏西吉 · 将台堡红军长征会师纪念园" data-note="1936年10月22日，红一、红二方面军在将台堡会师，长征胜利结束。中国工农红军长征将台堡会师纪念碑碑顶的三尊红军头像，象征三大主力会师；碑后是夯土古堡墙。2026年10月，15家媒体从于都到这里，7小时接力直播《号声穿越90年》。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/jiangtaibao.jpg" alt="将台堡红军长征会师纪念园：会师纪念碑与插满红旗的古堡墙" loading="lazy" width="1600" height="899"></div>
+      <figcaption>
+        <span class="cap-t">将台堡 · 会师纪念碑<small>宁夏西吉</small></span>
+        <span class="cap-s">1936年10月22日，红一、红二方面军在将台堡会师，长征胜利结束。纪念碑碑顶的三尊红军头像，象征三大主力会师。2026年10月，15家媒体从于都到这里，7小时接力直播《号声穿越90年》。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 古今人数对照 ================= -->
+<section id="thennow" class="reveal">
+  <div class="pe-head">
+    <span class="fig-no">数据对照 · THEN &amp; NOW</span>
+    <h2>同一条路，两种人数</h2>
+  </div>
+
+  <p>1934年10月，中央红军主力及机关、直属部队共 <strong>8.6万余人</strong>，从江西瑞金、于都等地出发。湘江一战，经5个昼夜激战，红军成功渡江，但兵力从8.6万余人锐减至 <strong>3万余人</strong>。1935年1月遵义会议时，兵力约 <strong>3.7万余人</strong>（期间在贵州有少量扩红补充）。四渡赤水后巧渡金沙江，中央红军主力约 <strong>2万余人</strong> 成功渡江；翻越夹金山、懋功会师时，中央红军兵力约2万余人。过草地后，右路的中央纵队和红一、红三军团仅剩 <strong>8000余人</strong>，左路的红五、红九军团约5000余人。1935年9月单独北上，中共中央率红一、红三军团编为陕甘支队，兵力约 <strong>1.4万余人</strong>；1935年10月到达陕北吴起镇，兵力仅剩 <strong>7000余人</strong>。1936年10月三大主力会师时，中央红军（红一方面军）主力兵力约 <strong>8000余人</strong>。</p>
+
+  <p>九十年后，同一条线路上的“人数”换了一种计法。2025年，仅遵义会议会址一处，全年接待游客 <strong>853.49万人次</strong>；泸定县接待游客超570万人次；于都的中央红军长征集结出发地纪念园接待482.69万人次；红军长征湘江战役“一园三馆”接待219.8万余人次。</p>
+
+  <figure class="chart-card">
+    <span class="fig-no">路线图</span>
+    <h3 class="chart-title">从 8.6 万到 8000 余：沿线的兵力数字</h3>
+    <div class="chart-body no-scroll" id="cmpMap"></div>
+    <p class="road-note" style="margin-top:6px">节点上的红色数字为当时中央红军兵力。点击圆点，查看这一站的“当年”与“今天”。</p>
+  </figure>
+
+  <div class="tn-card" id="tnCard" aria-live="polite">
+    <p class="tn-txt" style="text-align:center">点击路线上的任一节点，查看当年红军人数与今天接待人次的对照。</p>
+  </div>
+</section>
+
+<!-- ================= 01 纪念地 ================= -->
+<section id="ch1" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">01</div>
+    <div>
+      <h2>纪念地：游客“用脚投票”，省外成主力</h2>
+    </div>
+  </div>
+
+  <figure class="plate reveal">
+    <svg viewBox="0 0 760 170" role="img" aria-label="手绘插画：会址小楼前的人流">
+      <circle cx="626" cy="46" r="30" fill="#f0d9a8" opacity=".85"/>
+      <path d="M0 128 L80 94 L146 118 L226 80 L306 122 L396 98 L470 120 L560 90 L640 118 L760 100 L760 170 L0 170 Z" fill="#e7d9bc" opacity=".7"/>
+      <rect x="0" y="132" width="760" height="38" fill="#efe4cb"/>
+      <line x1="0" y1="132" x2="760" y2="132" stroke="#c9b78f" stroke-width="2"/>
+      <line x1="66" y1="132" x2="66" y2="104" stroke="#7a6a50" stroke-width="3"/>
+      <circle cx="66" cy="96" r="16" fill="#9bb08e" opacity=".9"/>
+      <circle cx="50" cy="108" r="10" fill="#9bb08e" opacity=".9"/>
+      <path d="M262 82 L380 44 L498 82 Z" fill="#c8674f" stroke="#2c2a25" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="280" y="82" width="200" height="50" fill="#f8f1df" stroke="#2c2a25" stroke-width="2.5"/>
+      <g stroke="#2c2a25" stroke-width="2.2">
+        <line x1="300" y1="86" x2="300" y2="104"/>
+        <line x1="340" y1="86" x2="340" y2="104"/>
+        <line x1="380" y1="86" x2="380" y2="104"/>
+        <line x1="420" y1="86" x2="420" y2="104"/>
+        <line x1="460" y1="86" x2="460" y2="104"/>
+      </g>
+      <line x1="286" y1="106" x2="474" y2="106" stroke="#2c2a25" stroke-width="2.2"/>
+      <rect x="300" y="112" width="18" height="20" fill="#dcc9a2" stroke="#2c2a25" stroke-width="2"/>
+      <rect x="442" y="112" width="18" height="20" fill="#dcc9a2" stroke="#2c2a25" stroke-width="2"/>
+      <path d="M356 132 L356 120 A 24 22 0 0 1 404 120 L404 132 Z" fill="#8f3b2f" stroke="#2c2a25" stroke-width="2"/>
+      <line x1="498" y1="82" x2="498" y2="40" stroke="#2c2a25" stroke-width="2.2"/>
+      <path d="M498 44 L532 52 L498 60 Z" fill="#b23a2e"/>
+      <g>
+        <circle cx="128" cy="112" r="6" fill="#5d4c3a"/>
+        <path d="M128 120 L128 134 M122 134 L118 142 M134 134 L138 142" stroke="#5d4c3a" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="172" cy="114" r="5.5" fill="#8d6b4a"/>
+        <path d="M172 121 L172 134 M167 134 L163 141 M177 134 L181 141" stroke="#8d6b4a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="214" cy="112" r="6" fill="#b23a2e"/>
+        <path d="M214 120 L214 134 M208 134 L204 142 M220 134 L224 142" stroke="#b23a2e" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
+    <figcaption>会址小楼前的人流。图／自制插画</figcaption>
+  </figure>
+
+  <p>把这条线上的几个“大站”排进同一张表，结果并不意外，却足够震撼。遵义会议会址 2025年全年接待游客 <strong>853.49万人次</strong>；2026年1至6月接待 <strong>324.13万人次</strong>，截至7月27日已超 <strong>414.38万人次</strong>——进入暑期后日均参观量稳定在 <strong>3.47万人次</strong>，仅7月前27天就接待了90.25万人次。而在路的另一头，泸定县2025年接待游客超 <strong>570万人次</strong>，实现旅游综合收入超 <strong>63亿元</strong>；出发地于都的中央红军长征集结出发地纪念园，2025年接待 <strong>482.69万人次</strong>、各类团队1万多批次；广西红军长征湘江战役“一园三馆”接待 <strong>219.8万余人次</strong>，同比增长 <strong>35.65%</strong>，是这几个点位里增速最快的一个。</p>
+
+  <p>总量之外，更值得说的是“结构”。遵义会议纪念馆公开的客源数据显示：省外游客占比高达 <strong>75.3%</strong>，客源以四川、重庆、湖南、广东等地最为集中；年龄结构上，20岁至45岁的中青年群体占 <strong>50.4%</strong>，45岁至60岁占24.62%。这两个比例耐人寻味：<span class="hl">90年前，红军沿着这些省份一路走来；90年后，这些省份的人沿着当年的路线走了回去。</span>纪念地正在从“顺路看看”，变成“专程奔赴”。</p>
+
+  <p>这股热潮与电影《四渡》的热映密切相关。影片对四渡赤水战役的再现，让大量观众在观影后主动走进遵义会议会址和四渡赤水纪念馆——<strong>屏幕成了最好用的路牌</strong>。</p>
+
+  <figure class="chart-card">
+    <span class="fig-no">图 01</span>
+    <h3 class="chart-title">单点纪念地与全域红色旅游的接待量</h3>
+    <p class="chart-sub">单位：万人次 · 对数刻度 · 名称下方为数据年份</p>
+    <div class="filter-row" role="group" aria-label="按统计口径筛选">
+      <button class="fbtn on" data-f="all" type="button">全部 14 项</button>
+      <button class="fbtn" data-f="single" type="button">只看单一纪念地</button>
+      <button class="fbtn" data-f="wide" type="button">只看全域口径</button>
+    </div>
+    <div class="chart-body" id="chart1"></div>
+    <figcaption>数据来源：见文末来源列表。注：各点位取最新公开数据，名称下方为数据年份；遵义市、黄冈市、泸定县为全域口径，其余为单一场馆或景区。</figcaption>
+  </figure>
+
+  <figure class="chart-card">
+    <span class="fig-no">图 02</span>
+    <h3 class="chart-title">遵义会议会址的游客结构：谁在专程赶来？</h3>
+    <p class="chart-sub">2026年 · 省外游客占比与年龄结构</p>
+    <div class="duo">
+      <div class="donut-box">
+        <div id="donut1"></div>
+        <p class="donut-cap"><strong>省外游客占比</strong><small>2026年7月；四川、重庆、湖南、广东为主</small></p>
+      </div>
+      <div class="donut-box">
+        <div id="donut2"></div>
+        <p class="donut-cap"><strong>年龄结构</strong><small>2026年1—6月；20—45岁为绝对主力</small></p>
+      </div>
+    </div>
+    <p class="donut-legend"><i style="background:#5a7b8c"></i>20—45岁 50.4%<i style="background:#cf8a3e"></i>45—60岁 24.62%<i style="background:#4c6b5c"></i>其他年龄段 24.98%</p>
+    <div class="stat-row tu-stats">
+      <div class="stat"><b>324.13<span>万</span></b><span>1—6月接待人次</span></div>
+      <div class="stat"><b>90.25<span>万</span></b><span>7月前27天接待人次</span></div>
+      <div class="stat"><b>414.38<span>万</span></b><span>截至7月27日累计</span></div>
+      <div class="stat"><b>3.47<span>万</span></b><span>暑期日均参观量</span></div>
+    </div>
+    <figcaption>数据来源：红色旅游网《遵义会议会址今年接待游客超414.38万人次》（2026.08.18）。注：省外游客占比为纪念馆公布口径；年龄结构为2026年1—6月数据，其他年龄段为扣除已公布两个年龄段后的余量。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 02 影视演艺 ================= -->
+<section id="ch2" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">02</div>
+    <div>
+      <h2>影视演艺：屏幕先到，脚步后到</h2>
+    </div>
+  </div>
+
+  <figure class="plate reveal">
+    <svg viewBox="0 0 760 170" role="img" aria-label="手绘插画：放映机打出一束光照亮银幕上的铁索桥">
+      <polygon points="166,104 440,16 440,154" fill="#f2d48e" opacity=".32"/>
+      <circle cx="80" cy="70" r="24" fill="none" stroke="#2c2a25" stroke-width="2.5"/>
+      <circle cx="80" cy="70" r="5" fill="#2c2a25"/>
+      <line x1="80" y1="70" x2="104" y2="86" stroke="#2c2a25" stroke-width="2"/>
+      <rect x="52" y="92" width="94" height="40" rx="6" fill="#c8674f" stroke="#2c2a25" stroke-width="2.5"/>
+      <rect x="146" y="101" width="20" height="14" rx="3" fill="#2c2a25"/>
+      <line x1="66" y1="132" x2="50" y2="156" stroke="#2c2a25" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="132" y1="132" x2="148" y2="156" stroke="#2c2a25" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="99" y1="132" x2="99" y2="156" stroke="#2c2a25" stroke-width="2.5"/>
+      <line x1="36" y1="156" x2="730" y2="156" stroke="#c9b78f" stroke-width="2"/>
+      <rect x="440" y="14" width="270" height="140" rx="4" fill="#fffdf4" stroke="#2c2a25" stroke-width="2.5"/>
+      <circle cx="668" cy="44" r="12" fill="#f0d9a8"/>
+      <path d="M450 146 L500 104 L540 124 L584 88 L630 126 L700 98 L710 146 Z" fill="#eadfc6" opacity=".85"/>
+      <rect x="486" y="70" width="8" height="70" fill="#2c2a25"/>
+      <rect x="628" y="70" width="8" height="70" fill="#2c2a25"/>
+      <path d="M490 78 Q 560 108 632 78" fill="none" stroke="#2c2a25" stroke-width="2.5"/>
+      <path d="M490 86 Q 560 116 632 86" fill="none" stroke="#2c2a25" stroke-width="1.5"/>
+      <path d="M500 102 L622 102" stroke="#8f3b2f" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"/>
+      <path d="M468 134 q 18 -6 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0" fill="none" stroke="#7f9aa6" stroke-width="2" opacity=".75"/>
+    </svg>
+    <figcaption>放映机把光打到银幕上，银幕里是铁索桥。图／自制插画</figcaption>
+  </figure>
+
+  <p>如果说纪念地负责“把人接住”，影视和演艺负责“把人叫来”。</p>
+
+  <p>9月28日晚，贵州广播电视台制作的文献纪录片<strong>《遵义三日》</strong>在央视国防军事频道、贵州卫视等平台首播。据索福瑞数据，首播当日全媒体视听总时长近 <strong>4.2亿分钟</strong>，全媒体受众触达超 <strong>2.3亿人次</strong>，其中年轻用户占比 <strong>35.9%</strong>。截至次日12时，全网相关新闻报道超1.2万条，阅读量约4.75亿次，微博话题阅读量超4亿次；相关话题16次登上抖音、快手热搜，最高冲到全国第3位。片子讲的是湘江血战之后到遵义会议之间的“危途抉择”，首次公开了李德在地图上乱指挥等档案细节——<span class="hl">把“转折”讲成了紧迫的现场，年轻人也因此愿意点开。</span></p>
+
+  <p>10月，五集微理论片<strong>《青春的长征》</strong>在求是网、湖南卫视、芒果TV等平台上线。它以“五地五问”串联甘肃会宁、四川泸定、贵州遵义、湖南桑植、江西于都，收官时全网传播总量达 <strong>25.9亿次</strong>，微博、抖音、快手、小红书热门话题传播量破 <strong>18亿次</strong>，衍生的40余个话题115次登上全网榜单。节目的细节成了金句：22岁牺牲的红军最年轻军团长寻淮洲在作文本上写下的“过去的我虽然顽劣，而将来的我，是不可限制的”；泸定桥的13根铁索；于都河畔百姓15次拆搭浮桥、捐出门板床板；哈达铺乡亲腾房蒸馍。节目组还把这些片段送上了全国14城机场大屏。</p>
+
+  <p>10月22日前后，由贵州日报天眼新闻发起，联合长征沿线14家主流媒体，推出联动直播<strong>《号声穿越90年》</strong>，从江西于都到宁夏将台堡，跨越15个省（区、市）、15个红色地标，7小时接力直播，全网播放量超 <strong>1000万人次</strong>。这不是流量最大的一场，却是最能说明问题的一场——<strong>媒体人自己先完成了一次跨省的“重走”</strong>。</p>
+
+  <p>线下的舞台同样在“复制”。泸定原创舞台剧《飞夺泸定桥》自2018年首演，截至目前演出超 <strong>1650场</strong>，常年在大渡河畔的红军剧场上演，算下来一年约200场；湖南株洲的原创歌剧《英·雄》走进国家大剧院、北京大学、清华大学，演出 <strong>80余场</strong>；福建长汀中复村推出《松毛岭之恋》沉浸式演艺；黄冈红安按1:1复原古黄安县城，打造行浸式演出，2025年10月开园后日均接待近2000人次、综合营收近3000万元。影视热映带来的“观影—打卡”链条，正在让屏幕与现场互为入口。</p>
+
+  <figure class="chart-card">
+    <span class="fig-no">图 03</span>
+    <h3 class="chart-title">三部长征题材作品的网络传播量</h3>
+    <p class="chart-sub">单位：次</p>
+    <div class="chart-body" id="chart3"></div>
+    <figcaption>数据来源：贵州网《文献纪录片〈遵义三日〉首播融合传播排名全国领先》（2026.09.29）；极目新闻/求是网《〈青春的长征〉》收官报道（2026.10）；《号声穿越90年》联动直播报道（2026.10）。</figcaption>
+  </figure>
+
+  <figure class="chart-card">
+    <span class="fig-no">图 04</span>
+    <h3 class="chart-title">驻场演艺的“复制力”：一个剧能演多久</h3>
+    <p class="chart-sub">单位：场（对数刻度）</p>
+    <div class="chart-body" id="chart4"></div>
+    <figcaption>数据来源：中国旅游报《泸定桥头 汲取奋进力量》（2026.10）；红色旅游网《红色故事青年说》（2026.07）。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 03 短视频 ================= -->
+<section id="ch3" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">03</div>
+    <div>
+      <h2>短视频与二次创作：把“二万五千里”剪成“13根铁索”</h2>
+    </div>
+  </div>
+
+  <figure class="plate reveal">
+    <svg viewBox="0 0 760 170" role="img" aria-label="手绘插画：竖屏手机里的雪山与话题气泡">
+      <ellipse cx="176" cy="54" rx="36" ry="24" fill="#fffdf4" stroke="#2c2a25" stroke-width="2"/>
+      <text x="176" y="63" text-anchor="middle" font-size="22" fill="#b23a2e" font-family="Georgia,serif" font-weight="bold">#</text>
+      <line x1="206" y1="66" x2="252" y2="86" stroke="#2c2a25" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <ellipse cx="140" cy="128" rx="52" ry="24" fill="#fffdf4" stroke="#2c2a25" stroke-width="2"/>
+      <text x="140" y="136" text-anchor="middle" font-size="20" fill="#b23a2e" font-family="Georgia,serif" font-weight="bold">18亿</text>
+      <rect x="322" y="8" width="116" height="154" rx="16" fill="#2c2a25"/>
+      <rect x="332" y="22" width="96" height="126" rx="6" fill="#f6eeda"/>
+      <path d="M332 148 L332 112 L358 82 L384 106 L404 88 L428 112 L428 148 Z" fill="#cfba93"/>
+      <path d="M350 92 L358 82 L366 92 Z" fill="#fffdf4"/>
+      <circle cx="408" cy="46" r="10" fill="#e0a35c"/>
+      <line x1="356" y1="102" x2="356" y2="66" stroke="#2c2a25" stroke-width="2"/>
+      <path d="M356 68 L376 74 L356 80 Z" fill="#b23a2e"/>
+      <circle cx="380" cy="136" r="8" fill="none" stroke="#2c2a25" stroke-width="2"/>
+      <path d="M377 132 L386 136 L377 140 Z" fill="#2c2a25"/>
+      <ellipse cx="560" cy="52" rx="54" ry="26" fill="#fffdf4" stroke="#2c2a25" stroke-width="2"/>
+      <text x="560" y="60" text-anchor="middle" font-size="20" fill="#b23a2e" font-family="Georgia,serif" font-weight="bold">1300万</text>
+      <line x1="526" y1="68" x2="480" y2="92" stroke="#2c2a25" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <ellipse cx="612" cy="122" rx="40" ry="22" fill="#fffdf4" stroke="#2c2a25" stroke-width="2"/>
+      <text x="612" y="129" text-anchor="middle" font-size="17" fill="#4c6b5c" font-family="Georgia,serif" font-weight="bold">100万</text>
+    </svg>
+    <figcaption>竖屏里的雪山，与它引出的话题气泡。图／自制插画</figcaption>
+  </figure>
+
+  <p>《遵义三日》的短视频话题播放量超 <strong>1.3亿次</strong>，抖音主话题播放量超 <strong>1.2亿次</strong>；《青春的长征》的多平台话题传播量破了 <strong>18亿次</strong>；#号声穿越90年#等话题在抖音、快手持续传播，相关话题热榜阅读量超30万人次，直播本身全网播放超1000万人次。</p>
+
+  <p>二次创作是更关键的放大环节。报道显示，节目播出后，50余位百万粉丝的军事、文史、时政类博主自发拆解节目内容，延伸出历史知识科普二创视频，其中 #一组数据告诉你什么是青春的长征# 一条抖音视频播放量就近 <strong>100万</strong>——用数据讲长征，比口号讲长征更受欢迎。</p>
+
+  <p>歌手黄英发起的文化纪实项目《长征有声》走了一条更“慢”的路：沿长征线走进于都、井冈山、桂林、遵义、浏阳、凉山、泸定、夹金山、会宁、延安10个核心地标，“一城一歌、一地一经典”，词曲一字不改，只在编曲上做当代化包装。截至目前，#黄英长征有声# 抖音话题播放量超 <strong>1300万次</strong>，单条内容最高点赞超24万。团队还公开复盘传播情况，坦言“播放不及预期”的困境——<span class="hl">红色内容并不自带流量，它需要一次次试错。</span></p>
+
+  <p>这类内容为什么能出圈？答案藏在被反复转发的细节里。把分散的报道拼在一起，能看到一条清晰的“记忆装置链”：一个数字（13根铁索）、一块门板（15次拆搭浮桥）、一碗热汤或一笼蒸馍（哈达铺）、一支号声（穿越90年）。历史被压缩成可被转发的一句话，才有机会被一个00后点开，再被另一个00后转发。</p>
+
+  <ul class="detail-list">
+    <li><b>13根铁索</b>飞夺泸定桥的13根铁索成为热搜话题，泸定桥景区讲解与体验项目直接围绕它设计。</li>
+    <li><b>15次拆搭</b>于都河畔百姓拆下门板、床板甚至寿材板，前后15次拆搭浮桥，话题登上抖音热榜。</li>
+    <li><b>一笼蒸馍</b>哈达铺乡亲腾房蒸馍接应红军，#哈达铺是长征途中的加油站# 随之出圈。</li>
+    <li><b>一支号声</b>15省15地标7小时接力直播，把“重走”做成了一次可以实时围观的集体行动。</li>
+  </ul>
+
+  <p>另一个被频繁引用的结构性数字是年龄：《遵义三日》的年轻用户占比 <strong>35.9%</strong>，遵义会议会址20—45岁游客占 <strong>50.4%</strong>。</p>
+
+  <figure class="chart-card">
+    <span class="fig-no">图 05</span>
+    <h3 class="chart-title">短视频与话题：一次传播能走多远</h3>
+    <p class="chart-sub">单位：次</p>
+    <div class="chart-body" id="chart5"></div>
+    <figcaption>数据来源：贵州网（2026.09.29）、《青春的长征》报道（2026.10）、光明网《黄英：用歌声重走长征路》、《号声穿越90年》报道（2026.10）。注：统计时段为各作品播出/上线后至报道发稿时，平台数据仍在变化。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 04 研学 ================= -->
+<section id="ch4" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">04</div>
+    <div>
+      <h2>研学：把课堂搬到路上</h2>
+    </div>
+  </div>
+
+  <figure class="plate reveal">
+    <svg viewBox="0 0 760 170" role="img" aria-label="手绘插画：背着包的行人沿着插着小旗的路往前走">
+      <circle cx="120" cy="46" r="26" fill="#f0d9a8" opacity=".85"/>
+      <path d="M0 130 L90 96 L180 122 L270 86 L360 120 L450 98 L540 124 L640 92 L760 116 L760 170 L0 170 Z" fill="#e7d9bc" opacity=".65"/>
+      <path d="M0 148 Q 190 132 400 142 T 760 132 L760 170 L0 170 Z" fill="#eadfc6"/>
+      <path d="M30 166 Q 220 140 420 148 T 730 130" fill="none" stroke="#cf8a3e" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+      <line x1="330" y1="132" x2="330" y2="62" stroke="#2c2a25" stroke-width="2.5"/>
+      <path d="M330 66 L372 74 L330 84 Z" fill="#b23a2e"/>
+      <line x1="560" y1="138" x2="560" y2="58" stroke="#2c2a25" stroke-width="2.5"/>
+      <path d="M560 62 L604 71 L560 81 Z" fill="#cf8a3e"/>
+      <g transform="translate(170,136)">
+        <circle cx="0" cy="-46" r="8" fill="#5d4c3a"/>
+        <path d="M0 -38 L0 -12" stroke="#5d4c3a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M-8 -10 L-11 12 M8 -10 L11 12" stroke="#5d4c3a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="-22" y="-38" width="13" height="22" rx="4" fill="#b23a2e"/>
+      </g>
+      <g transform="translate(240,142)">
+        <circle cx="0" cy="-42" r="7" fill="#8d6b4a"/>
+        <path d="M0 -35 L0 -10" stroke="#8d6b4a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-7 -8 L-10 11 M7 -8 L10 11" stroke="#8d6b4a" stroke-width="5.5" stroke-linecap="round"/>
+        <rect x="-20" y="-35" width="12" height="20" rx="4" fill="#4c6b5c"/>
+      </g>
+      <g transform="translate(454,140)">
+        <circle cx="0" cy="-44" r="7.5" fill="#5d4c3a"/>
+        <path d="M0 -37 L0 -11" stroke="#5d4c3a" stroke-width="10.5" stroke-linecap="round"/>
+        <path d="M-8 -9 L-10 12 M8 -9 L10 12" stroke="#5d4c3a" stroke-width="5.5" stroke-linecap="round"/>
+        <rect x="-21" y="-37" width="13" height="21" rx="4" fill="#cf8a3e"/>
+      </g>
+    </svg>
+    <figcaption>背包、小旗，与一条看不见尽头的路。图／自制插画</figcaption>
+  </figure>
+
+  <p>“我的韶山行”是观察研学的窗口。据韶山方面2026年7月公布的数据，这项研学活动累计接待师生 <strong>125万人次</strong>，带动社会化研学 <strong>294.6万人次</strong>——每进来1个学生，大约带动2.4个社会人员同行（据两组数字测算）。此前截至2025年底的口径是“累计接待研学学生100万余人，带动社会研学250万余人”。该游径获评文化遗产精品项目，并被教育部向全国推广，成为一块“流动思政课”的样板。</p>
+
+  <p>研学的第二个特征是<strong>跨省客源开始成形</strong>。湖南一家旅行社负责人三次北上开拓北京市场，推动实现北京游客入湘研学约 <strong>30万人次</strong>。这是一个值得注意的信号：过去“研学”多由学校组织就近开展，如今出现了“客源地—目的地”的跨省结构，和红色旅游的省外客源结构开始吻合。</p>
+
+  <p>小点位同样在接住研学流量。广东韶关仁化县城口镇，“粤北1934·长征教育基地”2025年接待游客5万余人次；贵州习水土城镇青杠坡村累计承接党性教育和红色现场教学 <strong>789场次</strong>、覆盖学员 <strong>6.2万余人次</strong>；中国人民革命军事博物馆“伟大的远征——纪念红军长征胜利90周年主题展览”自9月25日开放以来，累计接待观众 <strong>50余万人次</strong>。</p>
+
+  <p>把目光从数字移到现场，研学有两种样子：一种是走到纪念标识前，捧着读本逐句诵读；一种是坐在教室里，听一堂以“点亮长征路”为题的课。<span class="hl">“到现场去”和“进课堂”，正在把长征变成一门可以参与的课。</span></p>
+
+  <div class="duo-photos">
+    <figure class="shot" tabindex="0" role="button" aria-label="放大查看：贵州遵义，学生在长征主题纪念标识前诵读" data-title="贵州遵义 · 现场诵读" data-note="贵州遵义，学生站在长征主题纪念标识前诵读红色读本，带队老师拿着话筒逐句讲解。标识上写着“遵义会议 1935年1月15日—17日”。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/yanxue-zunyi.jpg" alt="贵州遵义，一群学生站在长征主题纪念标识前，手持红色读本诵读" loading="lazy" width="850" height="637"></div>
+      <figcaption>
+        <span class="cap-t">在遵义 · 现场诵读<small>贵州</small></span>
+        <span class="cap-s">贵州遵义，学生站在长征主题纪念标识前诵读红色读本，带队老师拿着话筒逐句讲解。标识上写着“遵义会议 1935年1月15日—17日”。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot" tabindex="0" role="button" aria-label="放大查看：长征主题课堂" data-title="一堂“点亮长征路”的课" data-note="教室里，投影幕布上的课题是“点亮长征路”，课桌上摆着写有孩子名字的座签。研学不只在路上，也在这样的课堂里发生。图／网络公开资料">
+      <span class="zoom-hint">点击放大</span>
+      <div class="ph"><img src="imgs/yanxue-class.jpg" alt="教室里，孩子们在上长征主题课，投影幕布上写着“点亮长征路”" loading="lazy" width="1100" height="824"></div>
+      <figcaption>
+        <span class="cap-t">在课堂 · “点亮长征路”</span>
+        <span class="cap-s">教室里，投影幕布上的课题是“点亮长征路”，课桌上摆着写有孩子名字的座签。研学不只在路上，也在这样的课堂里发生。</span>
+        <span class="cap-src">图／网络公开资料</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <p>把研学托起来的，还有一整套跨省规划。《长征国家文化公园建设保护规划》提出，到2035年全面形成体现国家意志、反映国家水准、代表国家形象的保护展示传承体系；中国艺术研究院2025年组织百余位艺术家“重走长征路”，创作国画、油画、雕塑、文学、影像作品。<span class="hl">“重走”本身，正在从一次纪念活动变成一种文化生产方法。</span></p>
+
+  <p>但研学的隐忧也必须说在前头：如果只是“到此一游”，研学就会退化成另一种排队。</p>
+
+  <figure class="chart-card">
+    <span class="fig-no">图 06</span>
+    <h3 class="chart-title">研学与观展：从大活动到小点位</h3>
+    <p class="chart-sub">单位：万人次</p>
+    <div class="chart-body" id="chart6"></div>
+    <figcaption>数据来源：红色旅游网《红色故事青年说》（2026.07）、《韶山研学》相关报道；红色旅游网《长征展览上的这些故事》（2026.10）；红色旅游网《红色粤北 军民情深》（2026.09）；红色旅游网《建好用好长征国家文化公园》（2026.10）。注：“我的韶山行”两组为活动累计数据；青杠坡村为“覆盖学员人次”；城口镇为“接待游客人次”；军事博物馆为展览观众人次。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 05 机制 ================= -->
+<section id="ch5" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">05</div>
+    <div>
+      <h2>机制：三个跑得动的引擎</h2>
+    </div>
+  </div>
+
+  <div class="engine-grid">
+    <div class="engine">
+      <span class="seal">人</span>
+      <h4>人口流动 · 搬运工</h4>
+      <p>遵义会址75.3%的游客来自省外，客源集中在川渝湘粤；北京游客入湘研学约30万人次；15省媒体7小时接力直播、14城机场大屏。</p>
+    </div>
+    <div class="engine">
+      <span class="seal">声</span>
+      <h4>社交媒体 · 放大器</h4>
+      <p>18亿次话题、25.9亿次全网传播、50余位百万粉丝博主二创、单条视频近100万播放。</p>
+    </div>
+    <div class="engine">
+      <span class="seal">厂</span>
+      <h4>产业化 · 复制能力</h4>
+      <p>长征国家文化公园跨省统一规划，广西段296公里线路串联桂北六县；泸定一个剧演了1650场；标准化研学课程与“我的韶山行”模式获全国推广。</p>
+    </div>
+</div>
+
+</section>
+
+<!-- ================= 06 反思 ================= -->
+<section id="ch6" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">06</div>
+    <div>
+      <h2>影响与反思：热起来之后，热度去了哪里</h2>
+    </div>
+  </div>
+
+  <figure class="plate reveal">
+    <svg viewBox="0 0 760 170" role="img" aria-label="手绘插画：一架天平，左盘是大馆，右盘是小村">
+      <line x1="60" y1="156" x2="700" y2="156" stroke="#c9b78f" stroke-width="2"/>
+      <path d="M120 156 l4 -10 M128 156 l0 -12 M136 156 l-4 -10" stroke="#7f9a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M620 156 l4 -10 M628 156 l0 -12 M636 156 l-4 -10" stroke="#7f9a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M346 156 L414 156 L398 132 L362 132 Z" fill="#2c2a25"/>
+      <line x1="380" y1="132" x2="380" y2="42" stroke="#2c2a25" stroke-width="4"/>
+      <circle cx="380" cy="38" r="5" fill="#2c2a25"/>
+      <line x1="236" y1="76" x2="524" y2="50" stroke="#2c2a25" stroke-width="4" stroke-linecap="round"/>
+      <line x1="236" y1="76" x2="196" y2="122" stroke="#2c2a25" stroke-width="2"/>
+      <line x1="236" y1="76" x2="276" y2="122" stroke="#2c2a25" stroke-width="2"/>
+      <path d="M188 122 Q 236 140 284 122 Z" fill="#f3e6cd" stroke="#2c2a25" stroke-width="2.2"/>
+      <path d="M206 108 L236 86 L266 108 Z" fill="#b23a2e" stroke="#2c2a25" stroke-width="2"/>
+      <rect x="212" y="108" width="48" height="20" fill="#f8f1df" stroke="#2c2a25" stroke-width="2"/>
+      <line x1="222" y1="112" x2="222" y2="124" stroke="#2c2a25" stroke-width="1.6"/>
+      <line x1="236" y1="112" x2="236" y2="124" stroke="#2c2a25" stroke-width="1.6"/>
+      <line x1="250" y1="112" x2="250" y2="124" stroke="#2c2a25" stroke-width="1.6"/>
+      <line x1="524" y1="50" x2="496" y2="92" stroke="#2c2a25" stroke-width="2"/>
+      <line x1="524" y1="50" x2="552" y2="92" stroke="#2c2a25" stroke-width="2"/>
+      <path d="M488 92 Q 524 108 560 92 Z" fill="#f3e6cd" stroke="#2c2a25" stroke-width="2.2"/>
+      <path d="M510 86 L524 72 L538 86 Z" fill="#4c6b5c" stroke="#2c2a25" stroke-width="1.8"/>
+      <rect x="514" y="86" width="20" height="12" fill="#f8f1df" stroke="#2c2a25" stroke-width="1.8"/>
+    </svg>
+    <figcaption>一架天平——左盘是大馆，右盘是小村。图／自制插画</figcaption>
+  </figure>
+
+  <h3 class="sub">三件正在发生的好事</h3>
+
+  <p><strong>第一，老区有了一份新的“饭碗”。</strong>黄冈市2025年红色旅游接待人次突破2500万、旅游综合收入超180亿元，全市留下660处革命文物；红安县七里坪镇的红安大布非遗工坊，把土布做成手提包、围巾、床品等20多类文创，年营收接近600万元，累计培训留守妇女1000余名，固定织娘月均收入可达3800元；红安按1:1复原的黄安古城自2025年10月开园，日均接待近2000人次、综合营收近3000万元。文化变成了实实在在的收入。</p>
+
+  <p><strong>第二，大馆开始带动小村，虽然力度还很有限。</strong>贵州锦屏瑶光村，1934年红军曾在此激战并宿营，如今村里修了红军广场、发展红色研学、苗族枫树粑节和垂钓，村集体经济收入从2020年的不足10万元增长到2025年的超过20万元。一江之隔的塘东村，当年红军首长留下18块大洋嘱托村民补种被砍的树，村民世代守信，如今林海参天。</p>
+
+  <div class="vs-card">
+    <div class="vs-side">
+      <div class="num">853.49<small>万人次</small></div>
+      <p>遵义会议会址 2025年全年接待游客。这是长征文化流量的“塔尖”。</p>
+    </div>
+    <div class="vs-mid">vs</div>
+    <div class="vs-side right">
+      <div class="num">20<small>余万元</small></div>
+      <p>贵州锦屏瑶光村 2025年村集体经济收入（2020年不足10万元）。这是长征文化落地的“塔基”。</p>
+    </div>
+  </div>
+
+  <p><strong>第三，认同正在年轻化。</strong>会址20—45岁游客占50.4%，《遵义三日》年轻用户占35.9%，研学带动比约1:2.4。纪念不再只是仪式，而正在变成年轻人主动参与的事——这与“从看见到认同”的心理路径相吻合。</p>
+
+  <h3 class="sub">三个仍待回答的问题</h3>
+
+  <p><strong>谁在受益？</strong>流量高度集中在大馆、大城和影视头部作品上，小旧址、小村落分到的份额很难验证。</p>
+
+  <p><strong>意义会不会被稀释？</strong>当红色文创、红色演艺、红色研学同时加速，如何在“好卖”和“讲对”之间划边界，是每个从业者都要回答的问题。120余种红色文创里，有多少能讲出一个经得起追问的故事？1650场演出里，有多少场让观众记住了“为什么而出发”？</p>
+
+  <p><strong>数据本身够不够透明？</strong>省外游客占比目前只有遵义等少数点位公开；各地“红色旅游人次”的统计口径宽窄不一；短视频平台的话题播放量实时变化、难以复核。</p>
+
+  <div class="pull">
+    “流量在大馆，收入在小村。<br>90年前这条路靠双脚走通，90年后它要走进每个人心里，还得再走一段。”
+    <small>—— 本期数据新闻的观察与追问</small>
+  </div>
+</section>
+
+<!-- ================= 结语 ================= -->
+<section id="end" class="reveal">
+  <div class="ch-head">
+    <div class="ch-num">07</div>
+    <div>
+      <h2>结语：一条线的两次丈量</h2>
+    </div>
+  </div>
+
+  <p>第一次，是用脚。1934年10月到1936年10月，8.6万人出发，走到终点时已不足出发时的十分之一。那是用生命画下的线。</p>
+
+  <p>第二次，是用屏幕、车票、订单和课程。75.3%的省外游客、25.9亿次全网传播、18亿次话题、125万师生与294.6万同行者——这是一条由普通人一次次点击、一次次出发重新描出的线。</p>
+
+  <p>方式变了，方向没变：它从地理上连接了15个省，也从情感上连接着更多人。纪念地的大门、纪录片的弹幕、机场的大屏、山村的研学课堂，都是这条线上的新坐标。</p>
+
+  <p>每一次抵达，每一次点击，都是一次无声的“重走”。</p>
+
+  <div class="source-box">
+    <h4>数据与方法说明</h4>
+    <p>文中八张实景照片由作者搜集自公开报道与网络，仅用于课堂教学展示，版权归原作者及机构所有；其中哈达铺红星广场航拍图带有新华社水印。</p>
+    <ol>
+      <li>中国旅游报：《建好用好长征国家文化公园 更好传承伟大长征精神》，2026-10-20</li>
+      <li>中国旅游报：《重走长征路 奋进新征程 泸定桥头 汲取奋进力量》，2026-10-21</li>
+      <li>红色旅游网：《长征展览上的这些故事，令人动容》，2026-10-26</li>
+      <li>红色旅游网：《红色粤北 军民情深》，2026-09-30</li>
+      <li>红色旅游网：《贵州锦屏：红军故事“点亮”红色旅游》，2026-06-08</li>
+      <li>中国旅游报：《革命文物融入红色旅游 赋能老区乡村全面振兴》，2026-06-05</li>
+      <li>红色旅游网：《大别山里看红色遗迹，感悟一段峥嵘岁月》，2026-11-16</li>
+      <li>红色旅游网：《红色旅游持续“圈粉”！遵义会议会址今年接待游客超414.38万人次》，2026-08-18</li>
+      <li>红色旅游网：《红色故事青年说 伟人故里话传承》，2026-07-14</li>
+      <li>贵州网：《文献纪录片〈遵义三日〉首播融合传播排名全国领先》，2026-09-29</li>
+      <li>极目新闻、求是网：《青春的长征》相关报道，2026-10</li>
+      <li>光明网：《黄英：用歌声重走长征路，把红色火种唱进Z世代心里》，2026</li>
+      <li>贵州日报天眼新闻：《号声穿越90年》联动直播报道，2026-10</li>
+      <li>四渡赤水纪念馆官网：2023年度参观数据，2023-12</li>
+      <li>全国博物馆年度报告信息系统：四渡赤水纪念馆2024年度数据</li>
+      <li>宝兴县人民政府：红军长征翻越夹金山纪念馆2024年接待数据</li>
+      <li>新华网甘肃频道：腊子口战役纪念馆相关报道，2026-10-17</li>
+      <li>光明网：六盘山红军长征旅游区相关报道，2026-09-17</li>
+      <li>西部决策网：吴起革命纪念馆2024年接待数据，2024-12-28</li>
+      <li>中国妇女网：吴起县红色旅游相关报道，2026-10-22</li>
+      <li>中国新闻网甘肃：红军会宁会师旧址接待数据，2026-11-12</li>
+      <li>新华社：《从太空看中国：卫星视角下的“金沙水拍云崖暖”》，2026-05-03</li>
+      <li>会理市人民政府：皎平渡红军渡江遗址接待数据，2025-05-26</li>
+      <li>光明日报：《甘肃宕昌：群众增收致富的新“加油站”》，2026-10-25</li>
+      <li>《再走长征路｜红色哈达铺与官鹅沟，一座山城的文旅双向答卷》，2026-10-17</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="end">90年前，他们用脚走完二万五千里；<br>90年后，这条路被点击了18亿次。</p>
+    <p class="sig"><span>数据新闻 · 纪念红军长征胜利90周年</span><span>｜</span><span>制作：王国娟（2023106043） ｜ 指导老师：魏潇然</span></p>
+  </div>
+</footer>
+
+<!-- 图片放大层 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大查看照片" aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="关闭大图">×</button>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var C = {red:'#b23a2e', red2:'#c8674f', ochre:'#cf8a3e', green:'#4c6b5c', blue:'#5a7b8c', ink:'#2c2a25', faint:'#e6dcc3', pale:'#dcc39a'};
+
+  function el(tag, attrs){
+    var e = document.createElementNS(SVGNS, tag);
+    if (attrs) { for (var k in attrs) { e.setAttribute(k, attrs[k]); } }
+    return e;
+  }
+  function txt(x, y, str, o){
+    o = o || {};
+    var t = el('text', {
+      x:x, y:y,
+      'text-anchor': o.anchor || 'start',
+      'font-size': o.size || 13.5,
+      fill: o.fill || C.ink,
+      'font-family': o.family || '"Noto Serif SC","Songti SC","SimSun",serif',
+      'font-weight': o.weight || 'normal',
+      'letter-spacing': o.ls || '0'
+    });
+    t.textContent = str;
+    return t;
+  }
+  function makeSvg(w, h){
+    var s = el('svg', {viewBox:'0 0 ' + w + ' ' + h});
+    s.setAttribute('role', 'img');
+    return s;
+  }
+
+  /* ---------------- 横向条形图 ---------------- */
+  function hbar(id, rows, opt){
+    opt = opt || {};
+    var W = 760;
+    var labelW = opt.labelW || 200;
+    var rowH = opt.rowH || 44;
+    var padTop = 10;
+    var ticks = opt.ticks || null;
+    var padBot = ticks ? 26 : 8;
+    var H = padTop + rows.length * rowH + padBot;
+    var valW = 116;
+    var x0 = labelW + 12;
+    var avail = W - x0 - valW;
+    var box = document.getElementById(id);
+    if (!box) { return; }
+    var svg = makeSvg(W, H);
+    var maxVal = opt.log
+      ? Math.log10(opt.max || Math.max.apply(null, rows.map(function(r){return r.value;})))
+      : (opt.max || Math.max.apply(null, rows.map(function(r){return r.value;})));
+    function xOf(v){
+      return x0 + (opt.log ? Math.log10(v) / maxVal : v / maxVal) * avail;
+    }
+    var yEnd = padTop + rows.length * rowH;
+
+    if (ticks) {
+      ticks.forEach(function(tv){
+        var tx = xOf(tv);
+        svg.appendChild(el('line', {x1:tx, y1:padTop - 4, x2:tx, y2:yEnd, stroke:'#e0d5b8', 'stroke-width':1, 'stroke-dasharray':'2 4'}));
+        svg.appendChild(txt(tx, yEnd + 17, String(tv), {anchor:'middle', size:10.5, fill:'#9a8f79', family:'Georgia,"Times New Roman",serif'}));
+      });
+    }
+
+    rows.forEach(function(r, i){
+      var cy = padTop + i * rowH + rowH / 2;
+      if (r.note) {
+        svg.appendChild(txt(labelW, cy - 1, r.label, {anchor:'end', size: opt.labelSize || 13.2}));
+        svg.appendChild(txt(labelW, cy + 14, r.note, {anchor:'end', size:10.5, fill:'#8f836c'}));
+      } else {
+        svg.appendChild(txt(labelW, cy + 4.5, r.label, {anchor:'end', size: opt.labelSize || 13.5}));
+      }
+      svg.appendChild(el('line', {x1:x0, y1:cy, x2:x0 + avail, y2:cy, stroke:C.faint, 'stroke-width':2, 'stroke-linecap':'round'}));
+      var bw = Math.max(9, xOf(r.value) - x0);
+      var barH = Math.round(rowH * 0.62);
+      var bar = el('rect', {x:x0, y:cy - barH / 2, height:barH, rx:3, fill:(r.color || C.red), filter:'url(#rough)'});
+      bar.setAttribute('class', 'bar');
+      bar.setAttribute('data-w', bw);
+      bar.style.width = '0px';
+      svg.appendChild(bar);
+      svg.appendChild(txt(W - 4, cy + 5, r.display, {anchor:'end', size:14, weight:'bold', fill:C.ink}));
+      var hit = el('rect', {x:0, y:padTop + i * rowH, width:W, height:rowH, fill:'transparent'});
+      hit.setAttribute('class', 'hit');
+      hit.setAttribute('data-tip', r.tip || ('<b>' + r.label + '</b><br>' + r.display));
+      svg.appendChild(hit);
+    });
+    box.appendChild(svg);
+    if (opt.immediate) {
+      requestAnimationFrame(function(){
+        svg.querySelectorAll('.bar').forEach(function(b, i){
+          b.style.transitionDelay = (i * 70) + 'ms';
+          b.style.width = b.getAttribute('data-w') + 'px';
+        });
+      });
+    }
+  }
+
+  /* ---------------- 环形图 ---------------- */
+  function donut(id, pct, color, sub){
+    var box = document.getElementById(id);
+    if (!box) { return; }
+    var W = 220, H = 200, cx = 110, cy = 100, r = 62, sw = 15;
+    var circ = 2 * Math.PI * r;
+    var svg = makeSvg(W, H);
+    svg.appendChild(el('circle', {cx:cx, cy:cy, r:r, fill:'none', stroke:C.faint, 'stroke-width':sw}));
+    var ring = el('circle', {
+      cx:cx, cy:cy, r:r, fill:'none', stroke:color, 'stroke-width':sw,
+      'stroke-linecap':'round',
+      transform:'rotate(-90 ' + cx + ' ' + cy + ')',
+      'stroke-dasharray':'0 ' + circ
+    });
+    ring.setAttribute('class', 'ring');
+    ring.setAttribute('data-dash', (pct / 100 * circ).toFixed(1) + ' ' + circ.toFixed(1));
+    svg.appendChild(ring);
+    if (sub) {
+      svg.appendChild(txt(cx, cy, pct + '%', {anchor:'middle', size:29, weight:'bold', fill:color, family:'Georgia,"Times New Roman",serif'}));
+      svg.appendChild(txt(cx, cy + 20, sub, {anchor:'middle', size:11.5, fill:'#8f836c'}));
+    } else {
+      svg.appendChild(txt(cx, cy + 10, pct + '%', {anchor:'middle', size:29, weight:'bold', fill:color, family:'Georgia,"Times New Roman",serif'}));
+    }
+    box.appendChild(svg);
+  }
+
+  /* 多段环形图：parts = [{pct, color}]，从 12 点方向顺时针排布 */
+  function ringMulti(id, parts, centerPct, centerSub, centerColor){
+    var box = document.getElementById(id);
+    if (!box) { return; }
+    var W = 220, H = 200, cx = 110, cy = 100, r = 62, sw = 15;
+    var circ = 2 * Math.PI * r;
+    var svg = makeSvg(W, H);
+    svg.appendChild(el('circle', {cx:cx, cy:cy, r:r, fill:'none', stroke:C.faint, 'stroke-width':sw}));
+    var acc = 0, gap = 1.6;
+    parts.forEach(function(p){
+      var len = p.pct / 100 * circ;
+      var seg = el('circle', {
+        cx:cx, cy:cy, r:r, fill:'none', stroke:p.color, 'stroke-width':sw,
+        transform:'rotate(-90 ' + cx + ' ' + cy + ')',
+        'stroke-dasharray':'0 ' + circ.toFixed(1),
+        'stroke-dashoffset':(-acc).toFixed(1)
+      });
+      seg.setAttribute('class', 'ring');
+      seg.setAttribute('data-dash', Math.max(0, len - gap).toFixed(1) + ' ' + circ.toFixed(1));
+      svg.appendChild(seg);
+      acc += len;
+    });
+    svg.appendChild(txt(cx, cy, centerPct + '%', {anchor:'middle', size:27, weight:'bold', fill:centerColor, family:'Georgia,"Times New Roman",serif'}));
+    svg.appendChild(txt(cx, cy + 20, centerSub, {anchor:'middle', size:11.5, fill:'#8f836c'}));
+    box.appendChild(svg);
+  }
+
+  /* ---------------- 封面路线 ---------------- */
+  function drawRoad(){
+    var svg = document.getElementById('roadSvg');
+    if (!svg) { return; }
+    var W = 900, H = 280;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    /* 远山 */
+    var mountains = [
+      {d:'M0 250 L70 178 L120 214 L186 150 L250 220 L310 190 L380 250 Z', fill:'#e9dcc2', op:.75},
+      {d:'M430 250 L510 172 L560 212 L628 140 L700 205 L760 170 L830 232 L900 190 L900 250 Z', fill:'#e2d2b3', op:.7}
+    ];
+    mountains.forEach(function(m){
+      svg.appendChild(el('path', {d:m.d, fill:m.fill, opacity:m.op}));
+    });
+    /* 飞鸟 */
+    svg.appendChild(el('path', {d:'M126 74 q 7 -9 14 0 q 7 -9 14 0', fill:'none', stroke:'#6b5a44', 'stroke-width':2, 'stroke-linecap':'round', opacity:.5}));
+    svg.appendChild(el('path', {d:'M168 56 q 6 -7 12 0 q 6 -7 12 0', fill:'none', stroke:'#6b5a44', 'stroke-width':1.8, 'stroke-linecap':'round', opacity:.42}));
+    svg.appendChild(el('path', {d:'M676 40 q 6 -7 12 0 q 6 -7 12 0', fill:'none', stroke:'#6b5a44', 'stroke-width':1.8, 'stroke-linecap':'round', opacity:.4}));
+    /* 地平线 */
+    svg.appendChild(el('path', {d:'M0 252 Q 225 240 450 250 T 900 246', fill:'none', stroke:'#c9b890', 'stroke-width':2, opacity:.8}));
+
+    /* 路线 */
+    var d = 'M 36 206 C 100 226, 150 168, 210 184 S 296 232, 356 196 S 420 118, 492 148 S 566 204, 630 160 S 722 98, 786 118 S 852 84, 876 66';
+    var road = el('path', {d:d, fill:'none', stroke:C.red, 'stroke-width':5, 'stroke-linecap':'round', filter:'url(#rough)', opacity:.95});
+    svg.appendChild(road);
+
+    var L = road.getTotalLength();
+    var nodes = [
+      {n:'于都', t:.045, s:'up', tag:'出发 · 1934.10'},
+      {n:'湘江', t:.14, s:'down'},
+      {n:'遵义', t:.245, s:'up'},
+      {n:'赤水', t:.345, s:'down'},
+      {n:'金沙江', t:.445, s:'up'},
+      {n:'泸定桥', t:.555, s:'down'},
+      {n:'夹金山', t:.655, s:'up'},
+      {n:'腊子口', t:.755, s:'down'},
+      {n:'哈达铺', t:.84, s:'up'},
+      {n:'将台堡', t:.935, s:'down', tag:'会师 · 1936.10'}
+    ];
+    nodes.forEach(function(nd){
+      var p = road.getPointAtLength(L * nd.t);
+      var g = el('g', {});
+      g.setAttribute('class', 'node');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', nd.n + '，点击查看数据');
+      g.style.cursor = 'pointer';
+      g.appendChild(el('circle', {cx:p.x, cy:p.y, r:16, fill:'transparent'}));
+      var dot = el('circle', {cx:p.x, cy:p.y, r:5.5, fill:'#fffdf4', stroke:C.red, 'stroke-width':2.5});
+      dot.setAttribute('class', 'dot');
+      g.appendChild(dot);
+      var up = nd.s === 'up';
+      var ly = up ? p.y - 18 : p.y + 22;
+      var nearRight = p.x > 800;
+      var nx = nearRight ? Math.min(p.x + 10, 894) : p.x;
+      var na = nearRight ? 'end' : 'middle';
+      g.appendChild(txt(nx, ly, nd.n, {anchor:na, size:13, weight:'bold', fill:C.ink, family:'"Kaiti SC","STKaiti","KaiTi",serif'}));
+      if (nd.tag) {
+        g.appendChild(txt(nx, up ? ly - 16 : ly + 16, nd.tag, {anchor:na, size:10.5, fill:C.red, family:'Georgia,"Times New Roman",serif'}));
+      }
+      g.addEventListener('click', function(){ showPlace(nd.n, g); });
+      g.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showPlace(nd.n, g); }
+      });
+      svg.appendChild(g);
+    });
+  }
+
+  /* ---------------- 封面节点数据 ---------------- */
+  var PLACES = {
+    '于都': {tag:'出发 · 1934年10月', army:'8.6万余人', num:'482.69', unit:'万人次', cls:'',
+      desc:'2025年，中央红军长征集结出发地纪念园接待游客482.69万人次、各类团队1万多批次。1934年10月，8.6万余名中央红军从于都河畔出发。'},
+    '湘江': {tag:'1934年11—12月 · 湘江战役', army:'3万余人', num:'219.8', unit:'万余人次', cls:'',
+      desc:'2025年，红军长征湘江战役“一园三馆”接待游客219.8万余人次，同比增长35.65%，是沿线增速最快的点位之一。'},
+    '遵义': {tag:'1935年1月 · 遵义会议', army:'约3.7万余人', num:'853.49', unit:'万人次', cls:'',
+      desc:'2025年遵义会议会址全年接待游客853.49万人次；2026年截至7月27日已超414.38万人次，省外游客占比75.3%，20—45岁游客占50.4%。'},
+    '赤水': {tag:'1935年1—3月 · 四渡赤水', army:'约3.7万余人（遵义会议时）', num:'55.44', unit:'万人次', cls:'',
+      desc:'2024年，四渡赤水纪念馆（贵州习水土城）接待游客55.44万人次；2023年为90万人次，其中青少年13.6万。'},
+    '金沙江': {tag:'1935年5月 · 巧渡金沙江', army:'约2万余人', num:'10', unit:'万人次+', cls:'',
+      desc:'2025年，四川会理皎平渡村接待游客超过10万人次；2024年皎平渡红军渡江遗址景区接待游客突破5万人次。近三年会理市红色旅游人数和收入均增长30%以上。'},
+    '泸定桥': {tag:'1935年5月 · 飞夺泸定桥', army:'约2万余人', num:'570', unit:'万人次', cls:'',
+      desc:'2025年泸定县累计接待游客超570万人次，旅游综合收入超63亿元；舞台剧《飞夺泸定桥》自2018年首演至今演出超1650场。'},
+    '夹金山': {tag:'1935年6月 · 翻越第一座大雪山', army:'约2万余人', num:'33.13', unit:'万人次', cls:'',
+      desc:'2024年，宝兴县红军长征翻越夹金山纪念馆接待游客33.13万人次，近年年均30多万人次；夹金山整体红色研学线路约50万人次/年。'},
+    '腊子口': {tag:'1935年9月 · 突破腊子口', army:'约1.4万余人', num:'23', unit:'万人次+', cls:'',
+      desc:'2025年，腊子口战役纪念馆（甘肃迭部）馆内接待游客23万人次以上；同年迭部县全县游客突破700万人次。'},
+    '哈达铺': {tag:'1935年9月 · 长征路上的“加油站”', army:'约1.4万余人', num:'51.45', unit:'万人次', cls:'',
+      desc:'2026年上半年，哈达铺红色景区接待游客51.45万人次，研学团队占比超六成；#哈达铺是长征途中的加油站# 登上短视频热榜。'},
+    '将台堡': {tag:'会师 · 1936年10月', army:'约8000余人', num:'95.8', unit:'万人次', cls:'',
+      desc:'2026年截至11月，红军会宁会师旧址接待游客95.8万人次，自2010年以来年均突破100万人次。1936年10月，红一、红二、红四方面军在会宁、将台堡会师。'}
+  };
+
+  var mapInfo = document.getElementById('mapInfo');
+  function showPlace(name, g){
+    var info = PLACES[name];
+    if (!info || !mapInfo) { return; }
+    mapInfo.style.display = 'block';
+    document.querySelectorAll('#roadSvg .node').forEach(function(n){ n.classList.remove('active'); });
+    if (g) { g.classList.add('active'); }
+    var numHtml = info.cls === 'none'
+      ? '<div class="mi-num none">今天 · ' + info.num + '</div>'
+      : '<div class="mi-num">' + info.num + '<small>' + info.unit + '</small></div>';
+    mapInfo.innerHTML =
+      '<div class="mi-head"><span class="mi-name">' + name + '</span><span class="mi-tag">' + info.tag + '</span></div>' +
+      '<p class="mi-army"><span>当年红军</span><b>' + info.army + '</b></p>' +
+      numHtml +
+      '<p class="mi-desc">' + info.desc + '</p>';
+    mapInfo.classList.remove('flash');
+    void mapInfo.offsetWidth;
+    mapInfo.classList.add('flash');
+  }
+
+  /* ---------------- 古今人数对照路线图 ---------------- */
+  var TN = [
+    {n:'于都', tag:'出发 · 1934年10月', t:.04, side:'up', short:'8.6万余人', army:'8.6万余人',
+      armySub:'中央红军主力及机关、直属部队共8.6万余人。',
+      nowLbl:'2025年 · 于都纪念园接待', now:'482.69<small>万人次</small>',
+      nowTxt:'2025年，中央红军长征集结出发地纪念园接待游客482.69万人次、各类团队1万多批次。',
+      quote:'1934年10月，中央苏区反“围剿”形势危急，红军被迫进行大规模战略转移，中央红军8.6万余人从江西瑞金、于都等地出发，最初计划突破国民党封锁线，西进湘西与红二、红六军团会合，重建南方革命根据地。'},
+    {n:'湘江', tag:'1934年11—12月 · 湘江战役', t:.13, side:'down', short:'3万余人', army:'3万余人',
+      armySub:'经5个昼夜激战，红军成功渡江，但兵力从8.6万余人锐减至3万余人。',
+      nowLbl:'2025年 · 湘江战役“一园三馆”接待', now:'219.8<small>万余人次</small>',
+      nowTxt:'2025年接待219.8万余人次，同比增长35.65%，是沿线增速最快的点位之一。',
+      quote:'红军沿赣粤湘桂边界西进，相继突破国民党军前三道封锁线，进入湘江沿线的第四道封锁线，在此经历长征以来最惨烈的湘江之战。'},
+    {n:'遵义', tag:'1935年1月 · 遵义会议', t:.22, side:'up', short:'约3.7万余人', army:'约3.7万余人',
+      armySub:'在贵州遵义休整并召开会议，兵力约3.7万余人（期间在贵州有少量扩红补充）。',
+      nowLbl:'2025年 · 遵义会议会址接待', now:'853.49<small>万人次</small>',
+      nowTxt:'2025年全年接待游客853.49万人次；2026年截至7月27日已超414.38万人次，省外游客占比75.3%。',
+      quote:'1935年1月，中央红军渡过乌江、占领遵义，召开遵义会议，总结第五次反“围剿”失败教训，纠正“左”倾军事错误，增选毛泽东为政治局常委，确立其在党中央和红军的领导地位，是长征途中最重要的转折。'},
+    {n:'赤水', tag:'1935年1—3月 · 四渡赤水', t:.31, side:'down', short:'约3.7万余人', army:'约3.7万余人',
+      armySub:'遵义会议时兵力约3.7万余人；四渡赤水后，巧渡金沙江时中央红军主力约2万余人。',
+      nowLbl:'2024年 · 四渡赤水纪念馆接待', now:'55.44<small>万人次</small>',
+      nowTxt:'2024年，四渡赤水纪念馆（贵州习水土城）接待游客55.44万人次；2023年为90万人次，其中青少年13.6万。',
+      quote:'遵义会议后，红军面临40万国民党军包围，放弃在黔北建根据地的计划，决定北渡长江与红四方面军会合；土城战斗受挫后，红军调整计划，一渡赤水向西转移至云南扎西，打乱敌军部署；随后二渡赤水回师黔北，奇袭娄山关、再占遵义，取得长征以来最大胜利；接着三渡赤水佯装北渡长江，调动敌军向赤水河西岸聚集；最后四渡赤水突然调头南下，直逼贵阳，迫使蒋介石调滇军回防。'},
+    {n:'金沙江', tag:'1935年5月 · 巧渡金沙江', t:.40, side:'up', short:'约2万余人', army:'约2万余人',
+      armySub:'四渡赤水后，中央红军主力约2万余人成功渡江，彻底摆脱国民党军围追堵截。',
+      nowLbl:'2025年 · 皎平渡村接待', now:'10<small>万人次+</small>',
+      nowTxt:'2025年，四川会理皎平渡村接待游客超过10万人次；2024年皎平渡红军渡江遗址景区接待游客突破5万人次。近三年会理市红色旅游人数和收入均增长30%以上。',
+      quote:'红军趁机绕过贵阳，在皎平渡找到7只小船，历时7天7夜渡过金沙江，彻底甩开国民党军包围，四渡赤水的军事奇迹完成。'},
+    {n:'泸定桥', tag:'1935年5月 · 强渡大渡河、飞夺泸定桥', t:.49, side:'down', short:'约2万余人', army:'约2万余人',
+      armySub:'巧渡金沙江后，中央红军主力约2万余人；翻越夹金山、懋功会师时，中央红军兵力约2万余人。',
+      nowLbl:'2025年 · 泸定县接待', now:'570<small>万人次</small>',
+      nowTxt:'2025年泸定县累计接待游客超570万人次，旅游综合收入超63亿元；舞台剧《飞夺泸定桥》自2018年首演至今演出超1650场。',
+      quote:'渡过金沙江后，红军面临大渡河天险，此地水流湍急、两岸峭壁，是历史上的“绝地”；安顺场渡船不足以支撑大部队快速渡江，红军兵分两路：红一团夜袭安顺场强渡大渡河，主力沿大渡河两岸北上，飞夺泸定桥，最终主力从泸定桥全部渡过大渡河。'},
+    {n:'夹金山', tag:'1935年6月 · 翻越夹金山', t:.58, side:'down', short:'约2万余人', army:'约2万余人',
+      armySub:'翻越海拔四千多米的夹金山，与红四方面军先头部队在懋功会师；与红四方面军会师，中央红军兵力约2万余人。',
+      nowLbl:'2024年 · 夹金山纪念馆接待', now:'33.13<small>万人次</small>',
+      nowTxt:'2024年，宝兴县红军长征翻越夹金山纪念馆接待游客33.13万人次，近年年均30多万人次；夹金山整体红色研学线路约50万人次/年。',
+      quote:'跨过大渡河后，红军进入川西高原，翻越海拔四千多米的夹金山，与红四方面军先头部队在懋功会师；随后召开两河口会议，决定北上川陕甘地区。'},
+    {n:'腊子口', tag:'1935年9月 · 突破腊子口', t:.67, side:'down', short:'约1.4万余人', army:'约1.4万余人',
+      armySub:'单独北上（1935年9月，俄界会议后），中共中央率红一、红三军团编为陕甘支队，兵力约1.4万余人。',
+      nowLbl:'2025年 · 腊子口战役纪念馆接待', now:'23<small>万人次+</small>',
+      nowTxt:'2025年，腊子口战役纪念馆（甘肃迭部）馆内接待游客23万人次以上；同年迭部县全县游客突破700万人次。',
+      quote:'走出草地后，红军继续北上，突破腊子口、抵达哈达铺，翻越六盘山，最终在1935年10月到达陕北吴起镇，中央红军主力行程二万五千里、纵横11个省的长征胜利结束。'},
+    {n:'哈达铺', tag:'1935年9月 · 哈达铺', t:.755, side:'down', short:'约1.4万余人', army:'约1.4万余人',
+      armySub:'中共中央率红一、红三军团编为陕甘支队，兵力约1.4万余人。',
+      nowLbl:'2026年上半年 · 哈达铺红色景区接待', now:'51.45<small>万人次</small>',
+      nowTxt:'2026年上半年，哈达铺红色景区接待游客51.45万人次，研学团队占比超六成；哈达铺已打造3条精品红色研学线路，年接待研学游客8万余人次。',
+      quote:'走出草地后，红军继续北上，突破腊子口、抵达哈达铺，翻越六盘山；哈达铺确定落脚陕北。'},
+    {n:'六盘山', tag:'1935年10月 · 翻越六盘山', t:.80, side:'up', short:'7000余人', army:'7000余人',
+      armySub:'翻越六盘山后抵达吴起镇时，陕甘支队兵力仅剩7000余人。',
+      nowLbl:'2026年 · 六盘山红军长征旅游区接待', now:'60<small>万人次+</small>',
+      nowTxt:'近年年均超60万人次；2026年截至9月底接待游客超60万人次，其中研学学生约6万。',
+      quote:'走出草地后，红军继续北上，突破腊子口、抵达哈达铺，翻越六盘山，最终在1935年10月到达陕北吴起镇。'},
+    {n:'吴起镇', tag:'1935年10月 · 到达陕北吴起镇', t:.85, side:'down', short:'7000余人', army:'7000余人',
+      armySub:'陕甘支队抵达陕北吴起镇，兵力仅剩7000余人。',
+      nowLbl:'2024年 · 吴起革命纪念馆接待', now:'80.05<small>万人次</small>',
+      nowTxt:'2024年，吴起革命纪念馆接待游客80.05万人次；2025年吴起县全县接待游客92万人次，旅游综合收入4.4亿元。',
+      quote:'1935年10月到达陕北吴起镇，中央红军主力行程二万五千里、纵横11个省的长征胜利结束。'},
+    {n:'将台堡', tag:'会师 · 1936年10月', t:.95, side:'up', short:'约8000余人', army:'约8000余人',
+      armySub:'三大主力会师（1936年10月，会宁、将台堡）：中央红军（红一方面军）主力兵力约8000余人，后经扩红，到1936年8月连同地方部队发展到3万余人。',
+      nowLbl:'会宁会师旧址', now:'95.8<small>万人次</small>',
+      nowTxt:'2026年截至11月，红军会宁会师旧址接待游客95.8万人次；自2010年以来年均突破100万人次。2026年10月，《号声穿越90年》15省15地标7小时接力直播，全网播放量超1000万人次。',
+      quote:'1936年10月，红二、红四方面军先后抵达甘肃，与红一方面军在会宁、将台堡胜利会师，至此三大主力红军会师，长征胜利结束。'}
+  ];
+
+  function drawCompare(){
+    var box = document.getElementById('cmpMap');
+    var card = document.getElementById('tnCard');
+    if (!box || !card) { return; }
+    var W = 1000, H = 392;
+    var svg = makeSvg(W, H);
+    svg.setAttribute('viewBox', '0 34 1000 346');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', '长征路线兵力变化示意图');
+
+    /* 背景：淡山与远日 */
+    svg.appendChild(el('circle', {cx:930, cy:80, r:28, fill:'#f0d9a8', opacity:.75}));
+    svg.appendChild(el('path', {d:'M0 352 L70 300 L132 330 L200 288 L268 340 L338 312 L410 356 Z', fill:'#e9dcc2', opacity:.7}));
+    svg.appendChild(el('path', {d:'M560 356 L640 304 L706 334 L780 292 L852 344 L922 314 L1000 352 L1000 392 L0 392 L0 392 Z', fill:'#e6d8b8', opacity:.55}));
+
+    /* 路线 */
+    var d = 'M 34 316 C 96 340, 152 286, 216 300 S 302 344, 368 302 S 452 226, 520 252 S 610 330, 678 288 S 776 196, 842 218 S 942 160, 972 132';
+    var road = el('path', {d:d, fill:'none', stroke:C.red, 'stroke-width':5, 'stroke-linecap':'round', filter:'url(#rough)', opacity:.95});
+    svg.appendChild(road);
+    var L = road.getTotalLength();
+
+    var nodes = [];
+    TN.forEach(function(nd){
+      var p = road.getPointAtLength(L * nd.t);
+      var g = el('g', {});
+      g.setAttribute('class', 'cmp-node');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', nd.n + '，' + nd.tag + '，当时中央红军' + nd.army + '，点击查看古今对照');
+      g.appendChild(el('circle', {cx:p.x, cy:p.y, r:19, fill:'transparent'}));
+      var dot = el('circle', {cx:p.x, cy:p.y, r:6});
+      dot.setAttribute('class', 'cn-dot');
+      g.appendChild(dot);
+      var up = nd.side === 'up';
+      var nearR = p.x > 880;
+      var nx = nearR ? Math.min(p.x + 8, 992) : p.x;
+      var na = nearR ? 'end' : 'middle';
+      var ny = up ? p.y - 19 : p.y + 25;
+      g.appendChild(txt(nx, ny, nd.n, {anchor:na, size:15, weight:'bold', fill:C.ink, family:'"Kaiti SC","STKaiti","KaiTi",serif'}));
+      g.appendChild(txt(nx, up ? ny - 19 : ny + 18, nd.short, {anchor:na, size:12.5, weight:'bold', fill:C.red, family:'Georgia,"Times New Roman",serif'}));
+      g.addEventListener('click', function(){ pick(nd.n); });
+      g.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(nd.n); }
+      });
+      svg.appendChild(g);
+      nodes.push({name:nd.n, g:g});
+    });
+    box.appendChild(svg);
+
+    function pick(name){
+      var d = null;
+      TN.forEach(function(x){ if (x.n === name) { d = x; } });
+      if (!d) { return; }
+      nodes.forEach(function(o){ o.g.classList.toggle('active', o.name === name); });
+      var nowBig = d.now
+        ? '<div class="tn-big">' + d.now + '</div>'
+        : '<div class="tn-big none">暂无公开数据</div>';
+      card.innerHTML =
+        '<div class="tn-head"><span class="tn-name">' + d.n + '</span><span class="tn-tag">' + d.tag + '</span></div>' +
+        '<div class="tn-cols">' +
+          '<div class="tn-col then"><span class="tn-lbl">当年 · 中央红军兵力</span>' +
+            '<div class="tn-big">' + d.army + '</div>' +
+            '<p class="tn-txt">' + d.armySub + '</p></div>' +
+          '<div class="tn-mid"><span>90年</span><span class="arrow">&#10230;</span></div>' +
+          '<div class="tn-col now"><span class="tn-lbl">今天 · ' + d.nowLbl + '</span>' + nowBig +
+            '<p class="tn-txt">' + d.nowTxt + '</p></div>' +
+        '</div>' +
+        '<p class="tn-quote">' + d.quote + '</p>';
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+    }
+    pick('于都');
+  }
+
+  /* ---------------- 数据 ---------------- */
+  var CHART1 = [
+    {label:'遵义红色旅游（全域）', note:'2025年', value:2873, display:'2873 万', color:C.pale, group:'wide',
+      tip:'<b>遵义红色旅游（全域）</b><br>2873 万人次（2025年）<br><span>含遵义全市多个红色景区与研学团队，口径远宽于遵义会议会址单馆。</span>'},
+    {label:'黄冈红色旅游（全域）', note:'2025年', value:2500, display:'2500 万', color:C.pale, group:'wide',
+      tip:'<b>黄冈红色旅游（全域）</b><br>2500 万人次（2025年）<br><span>旅游综合收入超180亿元；全域口径。</span>'},
+    {label:'遵义会议会址', note:'2025年', value:853.49, display:'853.49 万', color:C.red, group:'single',
+      tip:'<b>遵义会议会址</b><br>853.49 万人次（2025年全年）<br><span>2026年截至7月27日已超414.38万人次，省外游客占75.3%。</span>'},
+    {label:'泸定县（全域）', note:'2025年', value:570, display:'570 万+', color:C.pale, group:'wide',
+      tip:'<b>泸定县（全域）</b><br>570 万余人次（2025年）<br><span>旅游综合收入超63亿元；数量为全县口径。</span>'},
+    {label:'于都纪念园', note:'2025年', value:482.69, display:'482.69 万', color:C.red, group:'single',
+      tip:'<b>于都中央红军长征集结出发地纪念园</b><br>482.69 万人次（2025年）<br><span>各类团队1万多批次。</span>'},
+    {label:'湘江战役“一园三馆”', note:'2025年', value:219.8, display:'219.8 万', color:C.red, group:'single',
+      tip:'<b>红军长征湘江战役“一园三馆”</b><br>219.8 万余人次（2025年）<br><span>同比增长35.65%，是沿线增速最快的点位之一。</span>'},
+    {label:'会宁会师旧址', note:'2026年截至11月', value:95.8, display:'95.8 万', color:C.red, group:'single',
+      tip:'<b>红军会宁会师旧址</b><br>95.8 万人次（2026年截至11月）<br><span>自2010年以来年均突破100万人次。</span>'},
+    {label:'吴起革命纪念馆', note:'2024年', value:80.05, display:'80.05 万', color:C.red, group:'single',
+      tip:'<b>吴起革命纪念馆</b><br>80.05 万人次（2024年）<br><span>2025年吴起县全县接待游客92万人次，旅游综合收入4.4亿元。</span>'},
+    {label:'六盘山红军长征旅游区', note:'2026年截至9月底', value:60, display:'60 万+', color:C.red, group:'single',
+      tip:'<b>六盘山红军长征旅游区</b><br>60 万余人次（2026年截至9月底）<br><span>其中研学学生约6万人。</span>'},
+    {label:'四渡赤水纪念馆', note:'2024年', value:55.44, display:'55.44 万', color:C.red, group:'single',
+      tip:'<b>四渡赤水纪念馆</b><br>55.44 万人次（2024年）<br><span>位于贵州习水土城；2023年为90万人次。</span>'},
+    {label:'哈达铺红色景区', note:'2026年上半年', value:51.45, display:'51.45 万', color:C.red, group:'single',
+      tip:'<b>哈达铺红色景区</b><br>51.45 万人次（2026年上半年）<br><span>研学团队占比超六成。</span>'},
+    {label:'夹金山纪念馆', note:'2024年', value:33.13, display:'33.13 万', color:C.red, group:'single',
+      tip:'<b>红军长征翻越夹金山纪念馆</b><br>33.13 万人次（2024年）<br><span>近年年均30多万人次。</span>'},
+    {label:'腊子口战役纪念馆', note:'2025年', value:23, display:'23 万+', color:C.red, group:'single',
+      tip:'<b>腊子口战役纪念馆</b><br>23 万人次以上（2025年）<br><span>同年迭部县全县游客突破700万人次。</span>'},
+    {label:'金沙江皎平渡村', note:'2025年', value:10, display:'10 万+', color:C.red, group:'single',
+      tip:'<b>四川会理皎平渡村</b><br>超10万人次（2025年）<br><span>2024年皎平渡红军渡江遗址景区接待游客突破5万人次。</span>'}
+  ];
+  function renderChart1(key, immediate){
+    var box = document.getElementById('chart1');
+    if (!box) { return; }
+    box.innerHTML = '';
+    var rows = key === 'all' ? CHART1 : CHART1.filter(function(r){ return r.group === key; });
+    hbar('chart1', rows, {labelW:214, max:2873, log:true, rowH:42, ticks:[10, 50, 100, 500, 1000, 2000], labelSize:13, immediate:immediate});
+  }
+  renderChart1('all', false);
+
+  var fbtns = document.querySelectorAll('.fbtn');
+  fbtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      fbtns.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      renderChart1(btn.getAttribute('data-f'), true);
+    });
+  });
+
+  donut('donut1', 75.3, C.red, '省外游客');
+  ringMulti('donut2', [
+    {pct:50.4, color:C.blue},
+    {pct:24.62, color:C.ochre},
+    {pct:24.98, color:C.green}
+  ], 50.4, '20—45岁', C.blue);
+
+  hbar('chart3', [
+    {label:'《青春的长征》全网传播总量', value:25.9e8, display:'25.9 亿', color:C.red,
+      tip:'<b>《青春的长征》</b><br>全网传播总量 25.9 亿次<br><span>五集微理论片，覆盖会宁、泸定、遵义、桑植、于都“五地五问”。</span>'},
+    {label:'《遵义三日》全媒体受众触达', value:2.3e8, display:'2.3 亿', color:C.ochre,
+      tip:'<b>《遵义三日》</b><br>全媒体受众触达 2.3 亿人次<br><span>首播当日全媒体视听总时长近4.2亿分钟，年轻用户占35.9%。</span>'},
+    {label:'《号声穿越90年》全网播放', value:10e6, display:'1000 万+', color:C.green,
+      tip:'<b>《号声穿越90年》</b><br>全网播放量超 1000 万人次<br><span>15家媒体、15省15地标、7小时接力直播。</span>'}
+  ], {labelW:230, log:true, max:25.9e8, rowH:50});
+
+  hbar('chart4', [
+    {label:'泸定《飞夺泸定桥》', value:1650, display:'1650 场+', color:C.red,
+      tip:'<b>《飞夺泸定桥》</b><br>累计演出超 1650 场<br><span>2018年首演，长期在大渡河畔红军剧场上演。</span>'},
+    {label:'估算：年均演出（测算）', value:200, display:'约 200 场/年', color:C.pale,
+      tip:'<b>年均场次（编者测算）</b><br>约 200 场/年<br><span>按2018—2026年约8年折算，非官方数据。</span>'},
+    {label:'株洲歌剧《英·雄》', value:80, display:'80 余场', color:C.green,
+      tip:'<b>歌剧《英·雄》</b><br>演出 80 余场<br><span>走进国家大剧院、北京大学、清华大学。</span>'}
+  ], {labelW:210, log:true, max:1650, rowH:48});
+
+  hbar('chart5', [
+    {label:'《青春的长征》多平台话题', value:18e8, display:'18 亿', color:C.red,
+      tip:'<b>《青春的长征》话题</b><br>微博、抖音、快手、小红书热门话题传播量破 18 亿次<br><span>衍生40余个话题、115次登上全网榜单。</span>'},
+    {label:'《遵义三日》短视频平台话题', value:1.3e8, display:'1.3 亿', color:C.ochre,
+      tip:'<b>《遵义三日》短视频话题</b><br>短视频平台话题播放量超 1.3 亿次'},
+    {label:'《遵义三日》抖音主话题', value:1.2e8, display:'1.2 亿', color:C.ochre,
+      tip:'<b>《遵义三日》抖音主话题</b><br>播放量 1.2 亿次<br><span>相关话题16次登上抖音、快手热搜，最高全国第3。</span>'},
+    {label:'#黄英长征有声# 抖音话题', value:13e6, display:'1300 万+', color:C.blue,
+      tip:'<b>《长征有声》</b><br>抖音话题播放量超 1300 万次<br><span>沿长征线走进10个核心地标，“一城一歌、一地一经典”。</span>'},
+    {label:'单条二创视频（数据类）', value:1e6, display:'近 100 万', color:C.green,
+      tip:'<b>二创视频</b><br>单条播放量近 100 万<br><span>#一组数据告诉你什么是青春的长征#，50余位百万粉博主参与二创。</span>'}
+  ], {labelW:230, log:true, max:18e8, rowH:46});
+
+  hbar('chart6', [
+    {label:'“我的韶山行”带动社会化研学', value:294.6, display:'294.6 万人次', color:C.ochre,
+      tip:'<b>“我的韶山行”带动社会化研学</b><br>294.6 万人次<br><span>与接待师生125万人次相比，带动比约1:2.4（测算）。</span>'},
+    {label:'“我的韶山行”接待师生', value:125, display:'125 万人次', color:C.red,
+      tip:'<b>“我的韶山行”接待师生</b><br>125 万人次（累计）<br><span>获评文化遗产精品项目，并被教育部向全国推广。</span>'},
+    {label:'军博“伟大的远征”展览', value:50, display:'50 万+ 人次', color:C.green,
+      tip:'<b>军事博物馆“伟大的远征”展览</b><br>50 余万人次<br><span>2026年9月25日开放以来累计。</span>'},
+    {label:'北京游客入湘研学', value:30, display:'约 30 万人次', color:C.blue,
+      tip:'<b>北京游客入湘研学</b><br>约 30 万人次<br><span>湖南一家旅行社负责人三次北上开拓北京市场促成。</span>'},
+    {label:'青杠坡村现场教学学员', value:6.2, display:'6.2 万余人次', color:C.green,
+      tip:'<b>土城青杠坡村</b><br>覆盖学员 6.2 万余人次<br><span>累计承接党性教育和红色现场教学789场次。</span>'},
+    {label:'粤北1934长征教育基地', value:5, display:'5 万余人次', color:C.blue,
+      tip:'<b>粤北1934·长征教育基地</b><br>2025年接待游客 5 万余人次<br><span>位于广东韶关仁化县城口镇。</span>'}
+  ], {labelW:230, log:true, max:294.6, rowH:44});
+
+  drawRoad();
+  drawCompare();
+
+  /* ---------------- 进场动画 ---------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) { return; }
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  revealEls.forEach(function(e){ io.observe(e); });
+
+  /* 图表条形与环形动画 */
+  var chartCards = document.querySelectorAll('.chart-card');
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) { return; }
+      var card = en.target;
+      card.querySelectorAll('.bar').forEach(function(bar, i){
+        bar.style.transitionDelay = (i * 70) + 'ms';
+        bar.style.width = bar.getAttribute('data-w') + 'px';
+      });
+      card.querySelectorAll('.ring').forEach(function(ring){
+        ring.style.strokeDasharray = ring.getAttribute('data-dash');
+      });
+      io2.unobserve(card);
+    });
+  }, {threshold:0.15});
+  chartCards.forEach(function(c){ io2.observe(c); });
+
+  /* ---------------- 图片放大 ---------------- */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lastShot = null;
+  function openShot(fig){
+    if (!lightbox || !fig) { return; }
+    var img = fig.querySelector('img');
+    if (!img) { return; }
+    lastShot = fig;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lbCap.innerHTML = '<b>' + (fig.getAttribute('data-title') || '') + '</b>' + (fig.getAttribute('data-note') || '');
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = lightbox.querySelector('.lb-close');
+    if (closeBtn) { closeBtn.focus(); }
+  }
+  function closeShot(){
+    if (!lightbox || !lightbox.classList.contains('open')) { return; }
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+    if (lastShot) { lastShot.focus(); }
+  }
+  document.querySelectorAll('.shot').forEach(function(fig){
+    fig.addEventListener('click', function(){ openShot(fig); });
+    fig.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openShot(fig); }
+    });
+  });
+  if (lightbox) {
+    lightbox.addEventListener('click', function(ev){
+      if (ev.target === lightbox || (ev.target.closest && ev.target.closest('.lb-close'))) { closeShot(); }
+    });
+  }
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') { closeShot(); }
+  });
+
+  /* ---------------- 阅读进度 + 回到顶部 ---------------- */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var st = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, st / h * 100) : 0) + '%';
+    if (toTop) { toTop.classList.toggle('show', st > 900); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (toTop) {
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  /* ---------------- 图表悬停气泡 ---------------- */
+  var tip = document.getElementById('tip');
+  function moveTip(e){
+    var pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+    var x = e.clientX + pad, y = e.clientY + pad;
+    if (x + w > window.innerWidth - 8) { x = e.clientX - w - pad; }
+    if (y + h > window.innerHeight - 8) { y = e.clientY - h - pad; }
+    if (x < 8) { x = 8; }
+    if (y < 8) { y = 8; }
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  document.addEventListener('mouseover', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.hit') : null;
+    if (!t) { return; }
+    tip.innerHTML = t.getAttribute('data-tip') || '';
+    tip.classList.add('show');
+    moveTip(e);
+  });
+  document.addEventListener('mousemove', function(e){
+    if (tip.classList.contains('show')) { moveTip(e); }
+  });
+  document.addEventListener('mouseout', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.hit') : null;
+    if (t) { tip.classList.remove('show'); }
+  });
+  window.addEventListener('scroll', function(){
+    tip.classList.remove('show');
+  }, {passive:true});
+
+})();
+</script>
+</body>
+</html>
